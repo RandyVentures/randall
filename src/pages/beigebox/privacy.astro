@@ -18,21 +18,20 @@ import Header from '../../components/Header.astro';
       <article class="policy tile">
         <p class="tile-kicker">Beige Box</p>
         <h1>Privacy Policy</h1>
-        <p class="date"><strong>Effective:</strong> November 2, 2026</p>
+        <p class="date"><strong>Effective:</strong> November 28, 2026</p>
 
         <p>
-          Beige Box is an iOS app with five original pretend computers from earlier eras. You can
+          Beige Box is an iOS app with original pretend computers from earlier eras. You can
           write, draw, program in BASIC, play games and browse the real web on them. There is no
-          account to create, no login, and no server run by this app. This policy explains what stays
-          on your device, what happens when you browse the web, and what happens when you buy or
-          restore the one-time unlock.
+          account to create or login. This policy explains what stays
+          on your device, what happens when you browse the web, and how we measure and process the one-time unlock.
         </p>
 
         <h2>What stays on your device</h2>
         <p>
           Documents you write in Write, programs you save from the BASIC prompt, and pictures you
           save from Paint are stored as ordinary files in the app's Documents folder on your device.
-          All five computers share this one disk. Because they are ordinary files, they also appear
+          The computers share this one disk. Because they are ordinary files, they also appear
           in the Files app under On My iPhone (or On My iPad) › Beige Box, and in Finder file sharing
           when you connect your device to a computer.
         </p>
@@ -58,7 +57,7 @@ import Header from '../../components/Header.astro';
         <p>
           As with any web browser, the websites you visit receive your IP address, the pages you
           request, and a browser identifier that names the app. They may set cookies or store other
-          site data. The four desktop computers share WebKit's website storage within the app on
+          site data. The graphical desktop computers share WebKit's website storage within the app on
           your device. Anything you type into a web page is sent to that website.
         </p>
         <p>
@@ -103,6 +102,23 @@ import Header from '../../components/Header.astro';
           >.
         </p>
 
+        <h2>Measuring the one-time unlock</h2>
+        <p>
+          Starting with version 1.1, eligible new installations send the app version and a milestone
+          name when you first open the app, finish onboarding, see the paywall or price, or attempt a
+          purchase or restore. The app remembers which milestones it has already counted. Cloudflare
+          processes the network connection and uses the IP address briefly to limit traffic. Our
+          database keeps daily totals by version and milestone. These requests omit names,
+          identifiers, transaction details, files and browsing history.
+        </p>
+        <p>
+          RevenueCat also sends our Cloudflare service purchase notifications. For a paid lifetime
+          purchase, we keep its UTC purchase day and a keyed fingerprint of the original store
+          transaction so that a repeated notification counts only once. We discard the notification
+          after processing and do not save the raw transaction number, customer identifier or IP
+          address in this database. We use these counts to understand how the unlock experience works.
+        </p>
+
         <h2>Exporting files</h2>
         <p>
           You can choose Export in My Disk to send a file through the iOS share sheet. That is always
@@ -115,7 +131,7 @@ import Header from '../../components/Header.astro';
           <li>No advertising, ad networks, or advertising identifier.</li>
           <li>No app-owned account, login, or cloud sync.</li>
           <li>No tracking across other apps and websites, and no App Tracking Transparency prompt.</li>
-          <li>No general app-usage analytics or crash reporting. RevenueCat's purchase analytics are described above.</li>
+          <li>App analytics are limited to the purchase and onboarding measurements described above.</li>
           <li>
             The built-in programs do not request your contacts, location, photos, camera, microphone,
             or notifications. Websites may offer their own file-selection controls. The app detects
@@ -149,7 +165,7 @@ import Header from '../../components/Header.astro';
         <h2>Changes</h2>
         <p>
           If the app adds a feature that changes what is processed, for example a shared bulletin
-          board, a server run by this app, an account, or app-usage analytics, this policy will be updated
+          board, an account, or additional app-usage analytics, this policy will be updated
           before that feature ships, and the effective date above will change.
         </p>
 
