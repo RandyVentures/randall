@@ -13,6 +13,8 @@ on:
     # Landlord SEO series at 08:00 America/Chicago: Oct 27 and 29 (CDT), then Nov 3, 5 and 10 (CST).
     - cron: '0 13 27,29 10 *'
     - cron: '0 14 3,5,10 11 *'
+    # iPhone Duo developer posts at 08:00 America/Chicago (CST): Dec 2 and 4.
+    - cron: '0 14 2,4 12 *'
 
 permissions:
   contents: read
