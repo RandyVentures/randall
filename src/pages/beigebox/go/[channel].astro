@@ -1,0 +1,27 @@
+---
+import channels from '../../../data/beigebox/channel-urls.json';
+import { store } from '../../../data/beigebox/product';
+
+export function getStaticPaths() {
+  const used = new Set<string>();
+  return Object.entries(channels).map(([channel, pageConfig]) => {
+    const customUrl = pageConfig.url.trim();
+    if (customUrl || pageConfig.approved) {
+      const url = new URL(customUrl);
+      const page = url.searchParams.get('ppid')?.toLowerCase();
+      if (url.origin !== 'https://apps.apple.com' || url.username || url.password ||
+          !/\/id6829763311\/?$/.test(url.pathname) ||
+          !page || !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/.test(page) || used.has(page)) {
+        throw new Error('Use a distinct Beige Box custom product page URL for ' + channel);
+      }
+      used.add(page);
+    }
+    return { params: { channel }, props: { target: pageConfig.approved ? customUrl : store } };
+  });
+}
+const { target } = Astro.props;
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" />
+<meta name="robots" content="noindex,follow" /><meta http-equiv="refresh" content={'0;url='+target} />
+<title>Beige Box on the App Store</title></head><body><p><a href={target}>Open Beige Box on the App Store</a></p></body></html>

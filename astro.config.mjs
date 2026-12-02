@@ -32,7 +32,7 @@ export default defineConfig({
 			// App privacy, support and terms pages stay live for the App Store but are
 			// left out of the sitemap so Google spends its crawls on real posts.
 			if (/\/(privacy|support|terms)\/$/.test(path)) return false;
-			return !path.startsWith('/sousbook/') && !path.startsWith('/drafttrail/') && path !== '/co/';
+			return !path.startsWith('/beigebox/go/') && !path.startsWith('/sousbook/') && !path.startsWith('/drafttrail/') && path !== '/co/';
 		},
 	})],
 	vite: {

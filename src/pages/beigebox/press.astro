@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/BeigeBox.astro';
+import { media, store } from '../../data/beigebox/product';
+const facts = [
+  ['Developer', 'Randy Torres'],
+  ['Price (US)', 'Free download. Beige Box Lifetime is $4.99 once and unlocks the computers. Family Sharing included.'],
+  ['Platforms', 'iPhone and iPad, including iPhone Duo tabletop mode. Requires iOS 26 or iPadOS 26 or later.'],
+  ['App Store size', '11.5 MB'],
+  ['Category and rating', 'Entertainment · 16+ for unrestricted web access'],
+  ['Languages (19)', 'English, Arabic, Dutch, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Simplified Chinese, Spanish, Swedish, Thai, Traditional Chinese, Turkish and Vietnamese.'],
+  ['Version 1.0 · Nov 25, 2026', 'First release with five original computers.'],
+  ['Version 1.1 · Nov 30, 2026', 'Last Bell joined the shelf as the sixth computer. The update also improved quick taps on the trackpad and click buttons.'],
+];
+---
+<Layout title="Beige Box Press Kit | Randy Torres" description="Press descriptions, US App Store facts and downloadable artwork, screenshots and video for Beige Box: Tiny Retro Computer.">
+  <section class="mast"><div class="wrap"><img src={media+'icon-small.webp'} width="96" height="96" alt="Beige Box app icon" /><div><h1>Beige Box press kit</h1><p>Tiny Retro Computer · Randy Torres</p></div></div></section>
+  <div class="wrap body">
+    <aside><nav aria-label="Press kit sections"><a href="#descriptions">Descriptions</a><a href="#facts">Fact sheet</a><a href="#downloads">Downloads</a><a href="#founder">Founder’s note</a></nav></aside>
+    <div>
+      <section id="descriptions"><h2>Descriptions</h2><h3>One paragraph</h3><p>Beige Box: Tiny Retro Computer is a collection of six original, imaginary computers by Randy Torres for iPhone and iPad. Sit down at a glowing BASIC prompt, a teal family desktop or a school laptop with your name on a strip of tape. Each machine has its own case, keyboard, sounds and desktop. You can browse the real web, write notes, save drawings in Files and sneak in a game of Breakwater. Beige Box is free to download, with a one-time $4.99 purchase to unlock the shelf and future machines.</p>
+      <h3>Three sentences</h3><p>Beige Box puts six tiny, working retro computers on an iPhone or iPad. Type a BASIC program on Homeroom 82, paint a postcard on Candy or find the game tucked inside Last Bell’s Homework folder. The download is free, and Beige Box Lifetime unlocks every computer for $4.99 once, with Family Sharing.</p></section>
+      <section id="facts"><h2>Fact sheet</h2><dl>{facts.map(([label,value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl><p class="source">US storefront checked December 1, 2026. <a href={store}>View the App Store listing</a></p></section>
+      <section id="downloads"><h2>Press downloads</h2><ul>
+        <li><a download href={media+'icon.png'}>Download the app icon</a><span>PNG · 1024 × 1024</span></li>
+        <li><a download href={media+'screenshots.zip'}>Download all six screenshots</a><span>ZIP · six full-resolution PNGs, 2853 × 2007 each</span></li>
+        <li><a download href={media+'boot-loop.mp4'}>Download the six-computer boot loop</a><span>MP4 · silent landscape video</span></li>
+      </ul></section>
+      <section id="founder"><h2>Founder’s note</h2><p>I wanted to make a little computer you could sit down at and forget you were holding a phone. That meant giving you something to do once it booted. You can type a line of BASIC, draw a crooked postcard and keep it, or open a school laptop and find a game tucked next to the book report. I like that the first thing you do with Last Bell can be as simple as writing your name on the tape.</p><p>— Randy Torres</p></section>
+    </div>
+  </div>
+</Layout>
+<style>
+.mast{background:#e8e2d2;border-block:1px solid var(--rule);padding-block:clamp(2.3rem,5vw,5rem)}.mast .wrap{display:flex;align-items:center;gap:clamp(1rem,3vw,3rem)}.mast img{border-radius:20%;height:auto;width:clamp(4rem,8vw,7rem)}.mast h1{font-size:clamp(2.6rem,6.5vw,6rem)}.mast p,.source,li span{color:var(--muted)}.mast p{margin:.65rem 0 0}.body{display:grid;grid-template-columns:1fr 3fr;gap:3rem;padding-block:3rem}.body nav{align-items:start;position:sticky;top:1.25rem;flex-direction:column;gap:.75rem}.body section{margin:0 0 3rem;scroll-margin-top:1.5rem;max-width:48rem}h3{font-size:1.4rem}dl>div,li{padding:.8rem 0;border-top:1px solid var(--rule)}dl>div{display:grid;grid-template-columns:minmax(9rem,1fr) 2fr;gap:1rem}dt{font-weight:650}dd{margin:0}ul{list-style:none;padding:0}li span{display:block;font-size:.94rem}li a{font-weight:650}
+@media(max-width:700px){.body{grid-template-columns:1fr;gap:2rem}.body nav{position:static;flex-direction:row;flex-wrap:wrap}.mast .wrap{align-items:start}dl>div{grid-template-columns:1fr;gap:.25rem}}
+</style>

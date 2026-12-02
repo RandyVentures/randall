@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/BeigeBox.astro';
+import { machines, media, store } from '../../data/beigebox/product';
+---
+<Layout title="Beige Box: Tiny Retro Computer" description="Six original pocket computers for iPhone and iPad, from a glowing BASIC prompt to a school laptop. Download free and unlock the shelf for $4.99 once.">
+  <section class="hero"><div class="wrap spread"><div>
+    <h1>Beige Box</h1><p class="lead">Six tiny retro computers. Pay once, keep it forever.</p>
+    <a class="badge" href={store}><img src={media+'app-store.svg'} alt="Download on the App Store" width="150" height="50" /></a>
+    <p class="price">Free download · $4.99 lifetime unlock</p>
+  </div><video id="boots" muted playsinline loop controls preload="none" poster={media+'boot-poster.webp'} width="864" height="608" aria-label="Boot sequence from each of the six Beige Box computers"><source src={media+'boot-loop.mp4'} type="video/mp4" /></video></div></section>
+  <div class="strip"><div class="wrap"> $4.99 once, Family Sharing, no ads, no account, no tracking </div></div>
+  <section class="wrap section" id="shelf"><h2>The computer shelf</h2><div class="gallery">
+    {machines.map(m => <section><img src={media+m.image+'.webp'} alt={m.alt} width="840" height="591" loading="lazy" decoding="async" /><h3>{m.name}</h3><p>{m.line}</p></section>)}
+  </div></section>
+  <section class="questions"><div class="wrap section faq"><h2>Before you boot</h2><div>
+    <details open><summary>Which devices can run Beige Box?</summary><p>You’ll need an iPhone running iOS 26 or later, or an iPad running iPadOS 26 or later. iPhone Duo also supports tabletop mode.</p></details>
+    <details><summary>What does the $4.99 unlock include?</summary><p>The app is free to download. To use the computers, buy Beige Box Lifetime once. It opens all six machines, their programs and games, and new computers as they arrive. Family Sharing is included.</p></details>
+    <details><summary>How do I restore my purchase?</summary><p>Connect to the internet and use the Apple Account that bought the unlock, or an eligible Family Sharing account. Tap Restore on the unlock screen, or Restore Purchases in Settings. This brings back access to the shelf. Notes and drawings are stored on the device where you made them.</p></details>
+  </div></div></section>
+<script is:inline>
+  const clip = document.getElementById('boots');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function syncPlayback() {
+    if (motion.matches) clip.pause();
+    else clip.play().catch(() => {});
+  }
+  syncPlayback();
+  motion.addEventListener('change', syncPlayback);
+</script>
+</Layout>
+<style>
+.hero{background:#e8e2d2;border-block:1px solid var(--rule)}.spread{display:grid;grid-template-columns: .85fr 1.15fr;align-items:center;gap:clamp(2rem,5vw,5rem);padding-block:clamp(2.5rem,6vw,5rem)}.lead{font:clamp(1.4rem,2.5vw,2.3rem)/1.18 Georgia,serif;max-width:19ch;margin:1.25rem 0 1.8rem}.price{font-size:.9rem;color:var(--muted);margin:.55rem 0 0}.badge,.badge img{display:block;width:150px}.spread video,.gallery img{width:100%;height:auto;display:block;background:#594a3c}.spread video{aspect-ratio:2853/2007;object-fit:contain;box-shadow:0 12px 24px #392e221a}.strip{background:var(--green);color:white;padding:1rem 0;font-size:1rem;line-height:1.6}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem 1.7rem}.gallery p{margin:0;color:var(--muted)}.questions{background:#eeeadd}.faq{display:grid;grid-template-columns:1fr 1.45fr;gap:2rem}.faq details{border-top:1px solid #abae9b;padding:1rem 0}.faq details:last-child{border-bottom:1px solid #abae9b}summary{cursor:pointer;font-weight:600}.faq p{margin:.6rem 0}
+@media(max-width:780px){.spread{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.spread,.faq{grid-template-columns:1fr}.spread{gap:1.5rem;padding-block:2rem}.lead{max-width:25ch;margin:.8rem 0 1.15rem}.gallery{grid-template-columns:1fr}.faq{gap:0}}
+</style>
