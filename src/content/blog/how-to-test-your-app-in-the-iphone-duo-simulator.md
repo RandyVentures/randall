@@ -66,14 +66,14 @@ These are the screens, measured with a small probe app I wrote. For the full num
 
 My checklist:
 
-1. **Outer display.** Does your iPhone layout fit 382 points of usable width? That's what's left after the 84-point column on the right, which is narrower than most iPhones.
+1. **Outer display.** Does your iPhone layout fit 382 points of usable width? That's what's left after the 84-point column on the right, which is narrower than most iPhones. More in [designing for the iPhone Duo outer screen](/blog/designing-for-the-iphone-duo-outer-screen/).
 2. **Inner display.** Do you use the extra width, or just stretch a phone layout? I switch to a two-column layout when the window is at least 700 points wide and wider than it is tall.
 3. **Opening and closing.** The same scene moves between the displays. `scenePhase` stays active and your state survives, so you shouldn't lose a form or a scroll position. If you do, something in your code is tied to the screen.
 4. **The in-between sizes.** On opening, the window briefly passed through 466 × 562 and 951 × 553 before settling at 951 × 669, all within about 130 milliseconds. If your layout switches on every size change, you may see it flash. I wait for the size to settle before switching layouts.
 5. **`UIScreen.main`.** It keeps pointing at the outer display even when your app is on the inner one. Anything that reads it for layout will be wrong when unfolded. Read the window or a `GeometryReader` instead.
 6. **Split View.** Two apps can share the inner display, so your app needs to work at about half its width.
 
-**The hinge API fires early.** In iOS 27.1, SwiftUI's `onHingeChange` and UIKit's `UIHingeInteraction` report the hinge angle. In the simulator, the hinge started opening about 1.7 seconds before the window resized. That's useful for getting an animation ready, but don't use it for layout. The simulator's slider is also much jumpier than a real hinge, so don't depend on how often it updates.
+**The hinge API fires early.** In iOS 27.1, SwiftUI's `onHingeChange` and UIKit's `UIHingeInteraction` report the hinge angle. In the simulator, the hinge started opening about 1.7 seconds before the window resized. That's useful for getting an animation ready, but don't use it for layout. My [post on handling the fold in SwiftUI](/blog/how-to-handle-the-iphone-duo-fold-in-swiftui/) has the code. The simulator's slider is also much jumpier than a real hinge, so don't depend on how often it updates.
 
 ## 4. Screenshots and recordings
 

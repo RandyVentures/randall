@@ -109,6 +109,8 @@ I haven't yet verified this on a real device, so for now, treat my fixed-center 
 
 ## The hinge API is for effects, not layout
 
+Working SwiftUI code for all of this is in [how to handle the iPhone Duo fold in SwiftUI](/blog/how-to-handle-the-iphone-duo-fold-in-swiftui/).
+
 The hinge API is separate from the reserved regions. In SwiftUI it's the `onHingeChange` modifier, and in UIKit it's `UIHingeInteraction`. It reports a status of closed, partially open or fully open, plus a continuous angle. The hinge is `nil` on devices without one. In my probe, the compiler marks them `@available(iOS 27.1, *)`.
 
 Apple's guidance is that hinge data is "ideal for driving interactions or effects," and that for layout you should use the arrangement and region APIs. I use it only to prepare an animation.
@@ -133,7 +135,7 @@ Two things from Apple's ["Leverage multiple displays and scenes"](https://develo
 - **New windows can't be created on the outer display.** That's reserved for the inner display.
 - To show content there while the phone is unfolded, you use **scene accessories**. For camera apps that's `CameraCaptureAccessory`, available when your app is full screen on the inner display and has an active camera session. Apple's demo is a teleprompter on the outer display while the camera view stays on the inner one.
 
-In my simulator, the outer display was dark whenever the phone was unfolded and nothing was using that route.
+In my simulator, the outer display was dark whenever the phone was unfolded and nothing was using that route. For layout advice on the outer screen while the phone is closed, see [designing for the iPhone Duo outer screen](/blog/designing-for-the-iphone-duo-outer-screen/).
 
 ## Layout rules I'm using
 
