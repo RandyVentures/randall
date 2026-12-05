@@ -1,0 +1,206 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+	slides: { src: ImageMetadata; alt: string; caption?: string }[];
+	label: string;
+}
+
+const { slides, label } = Astro.props;
+---
+
+<div class="hero-carousel" role="region" aria-roledescription="carousel" aria-label={label} data-carousel>
+	<div class="hc-track" data-track tabindex="0">
+		{slides.map((slide, i) => (
+			<figure class="hc-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
+				<Image
+					src={slide.src}
+					alt={slide.alt}
+					width={1200}
+					sizes="(max-width: 1100px) 100vw, 1040px"
+					loading={i === 0 ? 'eager' : 'lazy'}
+					fetchpriority={i === 0 ? 'high' : undefined}
+				/>
+				{slide.caption && <figcaption>{slide.caption}</figcaption>}
+			</figure>
+		))}
+	</div>
+	<button class="hc-arrow hc-prev" type="button" aria-label="Previous slide" data-prev>
+		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+	</button>
+	<button class="hc-arrow hc-next" type="button" aria-label="Next slide" data-next>
+		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+	</button>
+	<div class="hc-dots">
+		{slides.map((slide, i) => (
+			<button type="button" aria-label={`Show ${slide.caption ?? `slide ${i + 1}`}`} aria-current={i === 0 ? 'true' : undefined} data-dot={i}></button>
+		))}
+	</div>
+</div>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+		const track = root.querySelector<HTMLElement>('[data-track]')!;
+		const slides = [...track.children] as HTMLElement[];
+		const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+		const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+		let index = 0;
+		let timer: number | undefined;
+
+		const go = (i: number, smooth = true) => {
+			index = (i + slides.length) % slides.length;
+			track.scrollTo({ left: slides[index].offsetLeft, behavior: smooth && !still.matches ? 'smooth' : 'auto' });
+		};
+		const stop = () => {
+			window.clearInterval(timer);
+			timer = undefined;
+		};
+
+		root.querySelector('[data-prev]')!.addEventListener('click', () => (stop(), go(index - 1)));
+		root.querySelector('[data-next]')!.addEventListener('click', () => (stop(), go(index + 1)));
+		dots.forEach((dot, i) => dot.addEventListener('click', () => (stop(), go(i))));
+		track.addEventListener('keydown', (e) => {
+			if (e.key === 'ArrowRight') (stop(), go(index + 1));
+			if (e.key === 'ArrowLeft') (stop(), go(index - 1));
+		});
+		for (const type of ['pointerdown', 'wheel', 'touchstart', 'focusin']) {
+			root.addEventListener(type, stop, { passive: true });
+		}
+
+		// Keep the dots in step with swipes and scroll-snap, not only button presses.
+		const seen = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue;
+					index = slides.indexOf(entry.target as HTMLElement);
+					dots.forEach((dot, i) => dot.toggleAttribute('aria-current', i === index));
+				}
+			},
+			{ root: track, threshold: 0.6 },
+		);
+		slides.forEach((slide) => seen.observe(slide));
+
+		// A slow tour of the slides until the reader touches it; never with reduced motion.
+		if (!still.matches && slides.length > 1) timer = window.setInterval(() => go(index + 1), 4500);
+	}
+</script>
+
+<style>
+	.hero-carousel {
+		position: relative;
+		border-radius: var(--r-lg);
+		overflow: hidden;
+		background: #e8e2d2;
+		box-shadow: var(--shadow-md);
+	}
+	.hc-track {
+		display: flex;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+		overscroll-behavior-x: contain;
+	}
+	.hc-track::-webkit-scrollbar {
+		display: none;
+	}
+	.hc-track:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: -4px;
+	}
+	.hc-slide {
+		flex: 0 0 100%;
+		margin: 0;
+		scroll-snap-align: start;
+		aspect-ratio: 2 / 1;
+		position: relative;
+		--pad: 1rem;
+		--pad-bottom: 2.75rem;
+	}
+	.hc-slide img {
+		position: absolute;
+		top: var(--pad);
+		left: var(--pad);
+		width: calc(100% - 2 * var(--pad));
+		height: calc(100% - var(--pad) - var(--pad-bottom));
+		object-fit: contain;
+	}
+	.hc-slide figcaption {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 1.3rem;
+		text-align: center;
+		font-size: 0.82rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: #463f36;
+	}
+	.hc-arrow {
+		position: absolute;
+		top: calc(50% - 1rem);
+		translate: 0 -50%;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 50%;
+		border: 1px solid #0000001a;
+		background: #fffdf8e6;
+		color: #1c1915;
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+		box-shadow: 0 2px 8px #0000001f;
+	}
+	.hc-prev {
+		left: 0.75rem;
+	}
+	.hc-next {
+		right: 0.75rem;
+	}
+	.hc-arrow:hover {
+		background: #fff;
+	}
+	.hc-dots {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0.35rem;
+		display: flex;
+		justify-content: center;
+		gap: 0.15rem;
+	}
+	.hc-dots button {
+		width: 1.4rem;
+		height: 0.7rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+		display: grid;
+		place-items: center;
+	}
+	.hc-dots button::before {
+		content: '';
+		width: 0.4rem;
+		height: 0.4rem;
+		border-radius: 50%;
+		background: #46403666;
+		transition: width 200ms, background 200ms;
+	}
+	.hc-dots button[aria-current]::before {
+		width: 1rem;
+		border-radius: 0.2rem;
+		background: #463f36;
+	}
+	@media (max-width: 620px) {
+		.hc-slide {
+			aspect-ratio: 4 / 3;
+			--pad: 0.5rem;
+			--pad-bottom: 2.5rem;
+		}
+		.hc-arrow {
+			width: 2.1rem;
+			height: 2.1rem;
+		}
+	}
+</style>

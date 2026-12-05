@@ -17,6 +17,11 @@ const blog = defineCollection({
 			publishAt: z.coerce.date().optional(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: image().optional(),
+			// Optional slides shown as a carousel in place of the hero on the post page. heroImage still
+			// supplies the social card and the post's thumbnail in lists.
+			heroGallery: z
+				.array(z.object({ src: image(), alt: z.string(), caption: z.string().optional() }))
+				.default([]),
 			tags: z.array(z.string()).default([]),
 			// The answer up front: 2-4 short bullets shown above the article as "The short version".
 			takeaways: z.array(z.string()).default([]),
