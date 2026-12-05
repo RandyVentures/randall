@@ -34,10 +34,11 @@ export interface AppEntry {
 export const apps: AppEntry[] = [
 	{
 		name: 'Beige Box',
-		tagline: 'Five tiny retro computers with games, a web browser, and working BASIC',
+		tagline: 'Six tiny retro computers with games, a web browser, and working BASIC',
 		category: 'Entertainment',
 		status: 'live',
-		url: 'https://apps.apple.com/app/id6829763311',
+		url: 'https://apps.apple.com/us/app/beige-box-tiny-retro-computer/id6829763311',
+		page: '/beigebox/',
 		icon: beigeBox,
 	},
 	{
@@ -195,8 +196,8 @@ export const appGroups = [
 ].filter((group) => group.entries.length > 0);
 
 export const RECENTLY_SHIPPED = {
-	name: 'Lampleaf',
-	note: 'Lampleaf is live on the App Store.',
+	name: 'Beige Box',
+	note: 'Beige Box is live on the App Store.',
 };
 
 export interface ProductSite {
@@ -216,10 +217,10 @@ export const productSites: ProductSite[] = [
 	{
 		name: 'Beige Box',
 		appName: 'Beige Box',
-		description: 'Boot up five original retro computers on iPhone or iPad. Play Breakwater, browse the web, or type a program in BASIC. On iPhone Duo, unfold the screen above the keyboard and trackpad.',
+		description: 'Boot up six original retro computers on iPhone or iPad. Play Breakwater, browse the web, or type a program in BASIC. On iPhone Duo, unfold the screen above the keyboard and trackpad.',
 		status: 'live',
-		site: 'https://randyventures.com/beigebox/support/',
-		siteLabel: 'Beige Box support',
+		site: 'https://randyventures.com/beigebox/',
+		siteLabel: 'Beige Box tiny retro computers for iPhone and iPad',
 	},
 	{
 		name: 'Sousbook',
