@@ -1,0 +1,85 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import genesis from '../../data/lampleaf/genesis-1.json';
+import psalm from '../../data/lampleaf/psalm-23.json';
+
+export function getStaticPaths() {
+  return [genesis, psalm].map(passage => ({ params: { passage: passage.slug }, props: { passage } }));
+}
+const { passage } = Astro.props;
+const isPsalm = passage.slug === psalm.slug;
+const other = isPsalm ? genesis : psalm;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = base + '/lampleaf/';
+const media = home + 'media/' + passage.slug;
+const store = 'https://apps.apple.com/app/apple-store/id6824583357?pt=128485870&ct=' + passage.slug + '&mt=8';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <BaseHead title={passage.title + ' | Lampleaf'} description={passage.description} ogImage={media + '.webp'} imageAlt={passage.art + ' by James Tissot'} />
+</head>
+<body>
+  <Header />
+  <main id="main">
+    <header class="intro">
+      <a href={home}>Lampleaf</a> · King James Version
+      <h1>{isPsalm ? 'Listen to Psalm 23' : 'The Creation Story in Pictures'}</h1>
+      <p>{isPsalm ? 'Read along with the full psalm.' : 'Genesis 1 · The second day, painted by James Tissot.'}</p>
+    </header>
+    <div class="spread">
+      <figure>
+        <img src={media + '.webp'} alt={passage.art + ' by ' + passage.artist} width={isPsalm ? 382 : 1292} height={isPsalm ? 713 : 1100} />
+        <figcaption><cite>{passage.art}</cite> · {passage.artist}<br/><a href={passage.source}>Public-domain artwork</a></figcaption>
+      </figure>
+      <section aria-label="Chapter reading">
+        {!isPsalm && <aside><h2>Genesis 1:6–8</h2><blockquote>{passage.verses.slice(5, 8).map(v => <p>{v.text}</p>)}</blockquote></aside>}
+        <h2>{passage.name} <small>KJV · {passage.duration}</small></h2>
+        <audio controls preload="metadata" aria-label={passage.name + ' narration'} src={media + '-kjv.mp3'}></audio>
+        <ol>{passage.verses.map((verse, i) => <li data-start={verse.start} data-end={verse.end}><sup aria-hidden="true">{i+1}</sup>{verse.text}</li>)}</ol>
+        <p>Read and listen to {passage.name} free offline on iPhone or iPad.</p>
+        <a class="button" href={store}>Get Lampleaf on the App Store</a>
+        <p><a href={home + other.slug + '/'}>{isPsalm ? 'See Genesis 1 in pictures' : 'Listen to Psalm 23'}</a></p>
+      </section>
+    </div>
+  </main>
+  <Footer />
+  <script>
+    const player = document.querySelector('audio');
+    const verses = document.querySelectorAll<HTMLElement>('li[data-start]');
+    function highlight() {
+      if (!player) return;
+      for (const verse of verses) {
+        verse.classList.toggle('reading', !player.paused && player.currentTime >= Number(verse.dataset.start) && player.currentTime < Number(verse.dataset.end));
+      }
+    }
+    for (const event of ['playing', 'timeupdate', 'seeked', 'pause', 'ended']) player?.addEventListener(event, highlight);
+  </script>
+</body>
+</html>
+<style>
+  main {max-width: 68rem; margin: auto; padding: 2rem clamp(1rem,4vw,3rem) 5rem;}
+  .intro {margin-bottom:2rem;}
+  h1 {font: 500 clamp(2.5rem,5vw,4.6rem)/1.07 Georgia,serif; margin:.6rem 0;}
+  .spread {display:grid; grid-template-columns:minmax(0, .85fr) minmax(0,1fr); gap:clamp(2rem,5vw,5rem);align-items:start;}
+  figure {margin:0;text-align:center;}
+  figure img {display:block;width:100%;height:auto;max-height:65vh;object-fit:contain;}
+  figcaption,small {font-size:.88rem;line-height:1.5;}
+  figcaption {margin-top:.6rem;}
+  h2 {font: 500 1.8rem Georgia,serif; margin:0 0 .6rem;}
+  small {white-space:nowrap;}
+  audio {width:100%;}
+  blockquote {margin:0 0 2rem; padding:0 1rem;border-left:2px solid #b79c6c;}
+  ol {list-style:none;padding:0;}
+  li,blockquote p {font: 1.13rem/1.65 Georgia,serif;}
+  li {padding:.35rem .55rem;}
+  li.reading {background:#f4e1ac;color:#332912;}
+  sup {font: .72rem system-ui;margin-right:.45rem;}
+  @media(max-width:680px) {
+    .spread {grid-template-columns:1fr;gap:1.5rem;}
+    figure img {max-height:38vh;}
+    .spread:has(img[src$="psalm-23.webp"]) figure {order:1;}
+  }
+</style>

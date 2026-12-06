@@ -12,8 +12,8 @@ const withBase = (path: string) => `${base}${path}`;
   title="Lampleaf: Free Illustrated Bible App With Audio, No Ads"
   description="Lampleaf is a free illustrated Bible app for iPhone: all 66 books in KJV, BSB and WEB, classic paintings, verse-by-verse audio narration, Hebrew and Greek, and a journal. Offline, no account, no ads."
   icon={icon}
-  appStoreId="6824583357"
-  appStoreUrl="https://apps.apple.com/us/app/lampleaf-illustrated-bible/id6824583357"
+  appStoreId="6824583362"
+  appStoreUrl="https://apps.apple.com/us/app/lampleaf-illustrated-bible/id6824583362"
   kicker="iPhone & iPhone Duo · Illustrated Bible · Free"
   lead="A Bible that opens like one. Scripture on one page and a companion on the other: a classic painting, narration that follows along verse by verse, the original Hebrew and Greek, or your own journal. On iPhone Duo it opens like a book."
   secondary={{ label: 'Why I built it', href: withBase('/blog/lampleaf-is-live-and-a-full-week-at-home/') }}
@@ -26,7 +26,11 @@ const withBase = (path: string) => `${base}${path}`;
     {
       kicker: 'See and hear',
       title: 'Classic paintings and narration',
-      body: 'Public-domain illustrations by James Tissot, Gustave Doré and others beside 17 key chapters, and 57 narrated chapters in each translation, including the whole Gospel of John, with the verse being read lit up on the page.',
+      links: [
+        { label: 'Listen to Psalm 23', href: withBase('/lampleaf/psalm-23/') },
+        { label: 'See Genesis 1 in pictures', href: withBase('/lampleaf/genesis-1/') },
+      ],
+      body: 'Public-domain illustrations by James Tissot, Gustave Doré and others beside 17 key chapters, and 62 narrated chapters in each translation, including the whole Gospel of John, with the verse being read lit up on the page.',
     },
     {
       kicker: 'Study',
@@ -45,7 +49,7 @@ const withBase = (path: string) => `${base}${path}`;
     },
     {
       q: 'Does Lampleaf have audio Bible narration?',
-      a: 'Yes. 57 chapters are narrated in each translation, including the whole Gospel of John, read from the exact text with the current verse highlighted. Genesis 1 and Psalm 23 are free for everyone, and every other narrated chapter has a 60-second preview.',
+      a: 'Yes. 62 chapters are narrated in each translation, including the whole Gospel of John, read from the exact text with the current verse highlighted. Genesis 1 and Psalm 23 are free for everyone, and every other narrated chapter has a 60-second preview.',
     },
     {
       q: 'Which Bible translations are included?',

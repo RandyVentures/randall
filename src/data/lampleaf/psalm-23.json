@@ -1,0 +1,42 @@
+{
+  "slug": "psalm-23",
+  "name": "Psalm 23",
+  "title": "Listen to Psalm 23 in the King James Version",
+  "description": "Listen to the full KJV reading of Psalm 23 and follow all six verses alongside James Tissot’s The Good Shepherd.",
+  "art": "The Good Shepherd",
+  "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_The_Good_Shepherd_(Le_bon_pasteur)_-_James_Tissot_-_overall.jpg",
+  "artist": "James Tissot",
+  "duration": "0:40",
+  "verses": [
+    {
+      "text": "The LORD is my shepherd; I shall not want.",
+      "start": 0.0,
+      "end": 2.647
+    },
+    {
+      "text": "He maketh me to lie down in green pastures: he leadeth me beside the still waters.",
+      "start": 3.158,
+      "end": 8.557
+    },
+    {
+      "text": "He restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake.",
+      "start": 9.067,
+      "end": 14.431
+    },
+    {
+      "text": "Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.",
+      "start": 14.872,
+      "end": 23.673
+    },
+    {
+      "text": "Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over.",
+      "start": 24.114,
+      "end": 32.194
+    },
+    {
+      "text": "Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever.",
+      "start": 32.636,
+      "end": 39.706
+    }
+  ]
+}

@@ -18,7 +18,7 @@ faqs:
   - q: "Which Bible translations does Lampleaf have?"
     a: "The Berean Standard Bible (BSB), the King James Version (KJV) and the World English Bible (WEB), with any verse viewable in all three side by side."
   - q: "Does Lampleaf have audio?"
-    a: "Yes. 57 chapters are narrated in each translation, including the whole Gospel of John, with the verse being read highlighted on the page. Genesis 1 and Psalm 23 are free, and other narrated chapters have a 60-second preview."
+    a: "Yes. 62 chapters are narrated in each translation, including the whole Gospel of John, with the verse being read highlighted on the page. Genesis 1 and Psalm 23 are free, and other narrated chapters have a 60-second preview."
 ---
 
 I built [Lampleaf](/lampleaf/) because I wanted a Bible app that felt like opening a Bible: one page of Scripture, and beside it something to slow down with. A painting, a voice reading the passage, the original words, or my own notes. YouVersion is the app almost everyone already has, so this is how the two compare.
@@ -38,7 +38,7 @@ I built [Lampleaf](/lampleaf/) because I wanted a Bible app that felt like openi
 | **Price** | Free; optional one-time Plus purchase | Free |
 | **Translations** | BSB, KJV, WEB, side by side | A very large library across many languages |
 | **Illustrations** | Classic paintings (Tissot, Doré and others) beside 17 key chapters | Not a focus |
-| **Narration** | 57 chapters per translation, verse highlighted as it's read | Audio for selected versions |
+| **Narration** | 62 chapters per translation, verse highlighted as it's read | Audio for selected versions |
 | **Original languages** | Hebrew, Aramaic and Greek word by word | Not a focus |
 | **Journal** | Beside every verse, with a SOAP template; export to text or PDF | Notes and highlights |
 | **Reading plans** | One gentle 7-day plan, no streaks | Thousands of plans |
@@ -47,8 +47,8 @@ I built [Lampleaf](/lampleaf/) because I wanted a Bible app that felt like openi
 
 ## What Lampleaf does differently
 
-- **You read beside art.** Classic public-domain paintings sit next to chapters like Genesis 1–3, Psalm 23 and the prodigal son.
-- **Narration follows along.** Each verse lights up as it's read, so it works for listening, reading or both.
+- **You read beside art.** Classic public-domain paintings sit next to chapters like Genesis 1–3, Psalm 23 and the prodigal son. [See the creation story in pictures](/lampleaf/genesis-1/).
+- **Narration follows along.** Each verse lights up as it's read, so it works for listening, reading or both. [Listen to Psalm 23](/lampleaf/psalm-23/).
 - **Word study is built in.** Tap into the original Hebrew, Aramaic and Greek with transliteration and meaning.
 - **It's private.** No account, no ads, and notes and highlights stay on your device.
 - **No guilt.** The reading plan waits for you if you miss a day, and there are no streaks.

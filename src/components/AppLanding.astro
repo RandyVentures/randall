@@ -12,6 +12,7 @@ interface Feature {
   kicker: string;
   title: string;
   body: string;
+  links?: Link[];
 }
 
 interface Link {
@@ -153,6 +154,7 @@ const splitLead = (text: string) => {
               <p class="story-kicker">{String(i + 1).padStart(2, '0')} · {feature.kicker}</p>
               <h2>{feature.title}</h2>
               <p>{feature.body}</p>
+              {feature.links?.map(link => <p><a href={link.href}>{link.label}</a></p>)}
             </article>
           ))}
         </div>
