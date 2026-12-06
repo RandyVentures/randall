@@ -2,7 +2,7 @@
 title: "Blogmas Day 2: One Carol Line Worth Sitting With"
 description: "A line from Silent Night, a short reading from Luke 2, and five quiet minutes you don't have to earn."
 pubDate: 'Dec 6 2026'
-heroImage: '../../assets/apps/lampleaf.webp'
+heroImage: '../../assets/blogmas/day-02-christmas-stage.webp'
 tags: ['blogmas', 'faith', 'christmas']
 ---
 
