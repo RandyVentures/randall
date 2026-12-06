@@ -2,6 +2,7 @@
 title: "Blogmas Day 1: Ask a Better Christmas Question"
 description: "A simple Christmas table prompt to try tonight, and the start of 21 daily field notes on RandyVentures."
 pubDate: 'Dec 5 2026'
+heroImage: '../../assets/while-were-here/christmas-conversation-game.png'
 tags: ['blogmas', 'family', 'faith']
 ---
 
