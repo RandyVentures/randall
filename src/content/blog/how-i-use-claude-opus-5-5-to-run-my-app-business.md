@@ -3,11 +3,12 @@ title: 'How I Use Claude Opus 5.5 to Run a Small App Business'
 seoTitle: 'How I Use Claude Opus 5.5 in Claude Code: A Real Workflow'
 description: 'How I use Claude Opus 5.5 in Claude Code to run a small portfolio of apps and websites: the weekly search loop, shipping pages end to end, finding out why my blog dropped, and what I still check myself.'
 pubDate: 'Dec 06 2026'
+publishAt: '2026-12-06T12:53:11-06:00'
 tags: ['ai', 'building']
 heroImage: '../../assets/ai-tools-hero.jpg'
 takeaways:
   - "I use Opus 5.5 inside Claude Code as an operator across all my repos: it pulls the numbers, makes the change, checks it in a browser, deploys it and writes down what it did."
-  - "The biggest win has been a weekly Search Console loop. My Heirloom site went from 2 Google clicks one week to 16 the next, mostly from small retitles the loop picked."
+  - "The biggest win has been a weekly Search Console loop. Heirloom went from 2 to 16 Google search clicks across two weekly snapshots. It is an early signal, not proof that the title changes drove it."
   - "It is best when the job has many steps: build files, write a page, test the flow, push, request indexing, log a date to judge it."
   - "I still own the calls: what to build, what goes public, and anything with a password or money. It is also good at telling me when the data is lying, like bot traffic that looked like visitors."
 faqs:
@@ -32,7 +33,7 @@ I build a lot of small things: iPhone apps, a payment-link product called [Manda
 Nothing exotic:
 
 - **Claude Code in the Claude desktop app**, opened on my `~/Developer` folder so it can see every repo.
-- **Opus 5.5** as the model. Anthropic [released it on September 22, 2026](https://www.anthropic.com/news/claude-opus-5-5) and describes it as strongest at agentic coding, computer use and long, sprawling jobs. That matches how I use it.
+- **Opus 5.5** as the model. Anthropic [released it on September 22, 2026](https://www.anthropic.com/claude-opus-5-5) and describes it as strongest at agentic coding, computer use and long, sprawling jobs. That matches how I use it.
 - **A handful of scripts** it can run: one pulls Google Search Console and Bing Webmaster data for all my sites, one checks which pages are indexed, one pulls App Store Connect numbers.
 - **The Chrome extension** for the few things that only exist in a web UI, like Search Console's "Request indexing" button.
 - **Memory files and a running log.** Claude Code keeps short notes between sessions (repo paths, rules like "never commit these files", what we're waiting to judge). I also keep a plain markdown SEO log where every change gets a baseline and a judge date.
@@ -48,7 +49,7 @@ Two rules make it work:
 1. **Every change gets a baseline and a judge date in the log.** No "I think it helped." For example: Heirloom's Kurrent alphabet guide was retitled on November 27 to match "kurrentschrift alphabet" searches. The week before it had 1 click from 172 impressions at position 6.9. The week after: 6 clicks from 293 impressions at position 4.4.
 2. **Don't touch a page again until its judge date.** Search results move slowly. Changing a page every two days makes it impossible to tell what worked.
 
-Heirloom went from **2 Google clicks** in the week of November 21 to **16** in the week of November 28. Those are small numbers, but they are real people, and they came mostly from retitles and short-answer paragraphs, not new content.
+Heirloom went from **2 Google clicks** in the week of November 21 to **16** in the week of November 28. Those are small numbers, and clicks don’t necessarily mean unique visitors. The increase followed changes to titles and opening answers, but two weeks of data on their own don’t show what caused it.
 
 The same loop also tells me when to leave things alone. A lot of my weekly notes end with "checked, left alone," which is just as valuable.
 
@@ -59,7 +60,7 @@ The best way to see what a model like this can do is to give it a job with a lot
 - Build real downloadable invoice templates (PDF, Word and Excel with working totals) for snow removal, using a generator script so the files stay consistent.
 - Write a new lawn care contract page, with the agreement text, a Word and PDF version, price clauses and FAQs.
 - Change the fill-in invoice tool so that a visitor can click "Send it as a payment link" and land in a new account with their invoice already filled in.
-- Run the site locally, click through the flow in a browser, and confirm the draft survives signup.
+- Run the site locally, click through the flow in a browser, and check whether the draft survives signup.
 - Run the tests, push, wait for the deploy, and check that every new URL returns 200 on the live site.
 - Request Google indexing for the new pages, submit them to Bing, and write the baselines in the log.
 
@@ -71,9 +72,9 @@ Not every quick win is a slow one, either. In November it built a Houston turkey
 
 Some of the most useful work is diagnosis.
 
-Around November 9, Google impressions for this blog fell from about ten a day to almost zero. My first thought was that something was broken. Opus checked the obvious things (robots.txt, canonicals, status codes, redirects, manual actions) and they were all fine. Then it ran Google's URL Inspection API against every page in my sitemap: **111 of 123 pages are still indexed**. The 12 that aren't are all new posts that Google has discovered but not crawled yet.
+Around November 9, Google impressions for this blog fell from about ten a day to almost zero. My first thought was that something was broken. Opus checked the obvious things (robots.txt, canonicals, status codes, redirects, manual actions) and they were all fine. Then it ran Google's URL Inspection API against every page in my sitemap: **111 of 123 pages are still indexed**. In that snapshot, the other 12 were newer posts that Google had discovered but not yet crawled.
 
-So the site wasn't deindexed. It dropped in rankings, and Google is now slow to pick up new posts. That is a different problem with a different fix: fewer, more focused posts on the topics that actually earn searches. Here those are building with AI and [iPhone Duo development](/blog/iphone-duo-screen-sizes-and-layout-notes-for-developers/). That is part of why this post exists.
+So I wasn't looking at a sitewide removal from the index. Search visibility had dropped, and some newer pages were still waiting to be crawled. That is a different problem with a different fix: fewer, more focused posts on the topics that actually earn searches. Here those are building with AI and [iPhone Duo development](/blog/iphone-duo-screen-sizes-and-layout-notes-for-developers/). That is part of why this post exists.
 
 It is also good at catching data that looks better than it is:
 
