@@ -1,0 +1,137 @@
+---
+import QuestionList from '../../../components/QuestionList.astro';
+import StoreCta from '../../../components/StoreCta.astro';
+import { type Prompt, guideSchemas, itemListSchema } from '../../../data/whileWereHere';
+import GuidePage from '../../../layouts/GuidePage.astro';
+
+const slug = 'small-group-icebreaker-questions';
+
+const laughter: Prompt[] = [
+	{ text: 'What’s the most unimpressive talent you’re willing to demonstrate?' },
+	{ text: 'If this week had a theme song, what would be playing right now?', follow: 'Who picked it, you or the week?' },
+	{ text: 'What’s a food you will defend that nobody else here would order?' },
+	{ text: 'What’s a house rule guests always break at your place?' },
+	{ text: 'Would you rather host or be hosted, and which dish decides it?' },
+	{ text: 'What’s something you were sure you’d be good at, and weren’t?' },
+	{ text: 'If the group chat had a mayor, who is it, and what’s their first act?' },
+	{ text: 'What’s the last small errand that turned into a story?' },
+];
+
+const stories: Prompt[] = [
+	{ text: 'What’s a trip that didn’t go to plan and got better anyway?', follow: 'Who stayed calm?' },
+	{ text: 'Who was your person at age twelve, and are you still in touch?' },
+	{ text: 'What job, team, or class shaped you more than you expected?' },
+	{ text: 'When did a stranger do something small that you still remember?' },
+	{ text: 'What’s a tradition you kept, and one you quietly dropped?' },
+	{ text: 'What’s the best advice you got that didn’t sound like advice?' },
+	{ text: 'When did you change your mind about someone and feel glad you did?' },
+	{ text: 'What’s a story you tell when you want people to know the real you?' },
+];
+
+const faith: Prompt[] = [
+	{ text: 'Where did church first feel like it had a place for you, if it ever did?', follow: 'What was different that day?' },
+	{ text: 'What’s a prayer you can say in one sentence?' },
+	{ text: 'When has God felt near in a week that looked ordinary from the outside?' },
+	{ text: 'What’s a question you’d ask someone you trust if there was no wrong answer?' },
+	{ text: 'What’s something you’re learning to leave in God’s hands that you still keep checking on?' },
+	{ text: 'Who in this room are you glad showed up tonight, and why?' },
+	{ text: 'What line, lyric, or verse do you come back to when you’re tired?' },
+	{ text: 'What would “enough” look like for you this month?' },
+];
+
+const tiers = [
+	{
+		id: 'laughter',
+		title: 'Tier 1 · Laughter',
+		intro: 'Open here almost every week. Eight minutes, one question, and you answer first. If the group is new, you can stop at the end of this tier and still have had a real meeting.',
+		prompts: laughter,
+	},
+	{
+		id: 'stories',
+		title: 'Tier 2 · Stories',
+		intro: 'Move here when people know each other’s names. Stories take longer than jokes. Pick one, not three, and let it run.',
+		prompts: stories,
+	},
+	{
+		id: 'faith',
+		title: 'Tier 3 · Faith',
+		intro: 'Use this tier when the group already prays or studies together, or when they asked for a deeper night. Say the pass rule again before you read the question. A new person should never meet the faith tier cold.',
+		prompts: faith,
+	},
+];
+
+const all = tiers.flatMap((tier) => tier.prompts);
+if (all.length !== 24) throw new Error(`Expected 24 icebreakers, got ${all.length}`);
+
+const listId = 'https://randyventures.com/while-were-here/small-group-icebreaker-questions/#questions';
+const schema = guideSchemas(slug, [itemListSchema(listId, 'Church small group icebreaker questions', all)], listId);
+
+const starts = tiers.map((_, index) => 1 + tiers.slice(0, index).reduce((sum, tier) => sum + tier.prompts.length, 0));
+---
+
+<GuidePage slug={slug} schema={schema}>
+	<p>
+		If you’re leading tonight, you don’t need a workbook. You need a question, a clock, and permission for
+		people to pass. The list below is written for a living room, a classroom after service, or the three
+		people who actually showed up. Phones can stay in a basket. There’s a
+		<a href="/while-were-here/free-printable-questions/">one-page printable</a> if you’d rather hand out paper.
+	</p>
+
+	<h2>Two rules before you start</h2>
+	<h3>The pass rule</h3>
+	<p>
+		Say this out loud, every week, before the first question: “Pass is a complete answer. You don’t owe us a
+		reason, and we won’t circle back.” Then keep the promise. The moment a leader coaxes an answer out of
+		someone who passed, the rest of the group learns to stay shallow on purpose.
+	</p>
+	<p>
+		You answer first, briefly. A 20-second answer from the leader is a gift. A three-minute answer from the
+		leader is a lecture, and everyone else will match it or go quiet.
+	</p>
+	<h3>A time limit you actually keep</h3>
+	<p>
+		Give a laughter question about eight minutes. Give a story or a faith question about twelve, then ask,
+		“Do we want the follow-up, or are we good?” If the conversation is alive at the limit, you may extend it
+		once. If it is polite and stuck, end it. Thank the person who just spoke and move on, or close the night.
+	</p>
+	<p>
+		One question can be the whole icebreaker. Getting through the list is not the goal. A group that talks
+		for ten honest minutes and then opens Scripture, or just eats, has used the question well.
+	</p>
+
+	<div class="callout">
+		<p>
+			<strong>A simple order for tonight.</strong> Pass rule. One laughter question. You answer first.
+			Eight minutes. If the room is warm, one story. Faith only if this group already goes there. Stop
+			while they still want another.
+		</p>
+	</div>
+
+	<div id="questions">
+		{
+			tiers.map((tier, index) => (
+				<section aria-labelledby={tier.id}>
+					<h2 id={tier.id}>{tier.title}</h2>
+					<p>{tier.intro}</p>
+					<QuestionList prompts={tier.prompts} start={starts[index]} />
+				</section>
+			))
+		}
+	</div>
+
+	<StoreCta slug={slug} note="One phone can read the cards. Guests don’t have to download anything to play along." />
+
+	<h2>A few things that help the leader</h2>
+	<ul>
+		<li>Don’t summarize people’s answers. “Thanks, that’s good” is enough. A recap makes the night about you.</li>
+		<li>Don’t correct someone’s theology in the icebreaker. If a care needs a follow-up, do it after, one to one.</li>
+		<li>Silence of a few seconds is people thinking. Fill it only when it’s clear they’re stuck, and then with a smaller version of the same question.</li>
+		<li>If kids are in the room, stay on laughter and stories. The <a href="/while-were-here/family-dinner-questions/">family dinner list</a> is sorted by age.</li>
+		<li>If the group wants more than an icebreaker, the <a href="/while-were-here/christian-conversation-starters/">longer starter list</a> goes from light questions to prayer.</li>
+	</ul>
+	<p>
+		I also put these kinds of questions in an app, for the nights you didn’t print anything.
+		<a href="/while-were-here/christian-conversation-cards-app/">While We’re Here</a> is the phone version:
+		100 original cards, 25 of them free, and a follow-up that stays hidden until someone asks for it.
+	</p>
+</GuidePage>

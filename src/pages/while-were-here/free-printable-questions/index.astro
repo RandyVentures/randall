@@ -1,0 +1,100 @@
+---
+import QuestionList from '../../../components/QuestionList.astro';
+import StoreCta from '../../../components/StoreCta.astro';
+import { type Prompt, guideSchemas, itemListSchema } from '../../../data/whileWereHere';
+import GuidePage from '../../../layouts/GuidePage.astro';
+
+const slug = 'free-printable-questions';
+
+const prompts: Prompt[] = [
+	{ text: 'What’s something good that happened this week that you haven’t said out loud?', follow: 'Who else was there?' },
+	{ text: 'Who at this table do you want to thank, and for what?' },
+	{ text: 'What meal tastes like home to you?', follow: 'Who makes it, or who used to?' },
+	{ text: 'When did you last change your mind about something that mattered?' },
+	{ text: 'What’s a small tradition you’d be sad to lose?' },
+	{ text: 'Who made you feel welcome in a room where you didn’t know anyone?', follow: 'What did they actually do?' },
+	{ text: 'What’s a question you wish people asked you more often?' },
+	{ text: 'What’s something you’re looking forward to that isn’t a big event?' },
+	{ text: 'When did a plan fall apart and turn out fine?' },
+	{ text: 'What skill did a parent, grandparent, or friend pass down to you?' },
+	{ text: 'Where do you feel at peace that isn’t a church pew?' },
+	{ text: 'What’s a worry you can set down for the length of this meal?' },
+	{ text: 'Who in your life is due a phone call, and will you make it this week?' },
+	{ text: 'What’s a story from this year you want someone here to know?' },
+	{ text: 'What’s something you believe that you’re willing to hold with open hands?' },
+	{ text: 'When did you need help, and someone actually showed up?', follow: 'Did you get to thank them?' },
+	{ text: 'How can we make the next person who joins this table feel they belong?' },
+	{ text: 'What’s something you’re grateful for that money didn’t buy?' },
+	{ text: 'What’s a prayer, a hope, or a wish you don’t mind sharing in one sentence?' },
+	{ text: 'If we remembered just one thing from tonight, what should it be?' },
+];
+
+if (prompts.length !== 20) throw new Error(`Expected 20 printable questions, got ${prompts.length}`);
+
+const listId = 'https://randyventures.com/while-were-here/free-printable-questions/#questions';
+const schema = guideSchemas(
+	slug,
+	[itemListSchema(listId, 'Free printable conversation questions', prompts)],
+	listId,
+);
+---
+
+<GuidePage slug={slug} schema={schema} printable>
+	<p>
+		Print this page, or choose “Save as PDF” in the print dialog if you want a file. There’s nothing to join
+		and no email box. The questions are original to this page, written so a mixed table can use them: family
+		dinner, a couple on the couch, friends, or a church small group that would rather have paper than phones.
+	</p>
+	<p class="no-print">
+		<button class="button secondary" type="button" id="print-questions">Print or save as PDF</button>
+	</p>
+
+	<h2>How to use one sheet</h2>
+	<ul>
+		<li>Cut the list in half if you only have fifteen minutes. Questions 1 through 8 are the lighter half.</li>
+		<li>Read a question twice. Answer it yourself in a sentence or two, then let the table go.</li>
+		<li>Say “pass” is allowed before you start, and then let a pass stand.</li>
+		<li>Use a follow-up only when the first answer still has air in it.</li>
+		<li>Stop at the first conversation that gets good. The unused questions will keep.</li>
+	</ul>
+	<p>
+		Leaders who want three tiers and a time limit should use the
+		<a href="/while-were-here/small-group-icebreaker-questions/">small group icebreakers</a>. Parents picking
+		by age can use the <a href="/while-were-here/family-dinner-questions/">family dinner questions</a>.
+	</p>
+
+	<h2 id="questions">Twenty questions</h2>
+	<QuestionList prompts={prompts} />
+
+	<StoreCta
+		slug={slug}
+		note="Play it on your phone: 25 cards are free in While We’re Here. Guests can just listen."
+	/>
+
+	<h2 class="no-print">Play it on your phone</h2>
+	<p class="no-print">
+		A printout is the right tool when you want every screen put away. The app is the right tool when you
+		didn’t bring paper. <a href="/while-were-here/christian-conversation-cards-app/">While We’re Here</a> has
+		100 original cards in four decks, a follow-up that stays hidden until someone taps, and 3 free custom
+		cards. Twenty-five cards are free. The full unlock is $9.99 in the U.S., once, with no subscription and
+		no account. It works offline after you set it up.
+	</p>
+	<p class="print-foot">
+		While We’re Here · conversation cards for iPhone and iPad · 25 cards free in the app · randyventures.com
+	</p>
+</GuidePage>
+
+<style>
+	.print-foot {
+		margin-top: 1.5rem;
+		font-family: var(--font-ui);
+		font-size: 0.85rem;
+		color: var(--muted);
+	}
+
+	@media print {
+		.print-foot {
+			color: #111;
+		}
+	}
+</style>

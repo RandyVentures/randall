@@ -123,6 +123,8 @@ I built **While We're Here** for exactly this: a deck of conversation cards on y
 
 25 cards are free to start, spread across all four decks. One one-time purchase unlocks all 100 and unlimited custom cards. No subscription, no ads, no account, and it works offline, which helps at the relatives' house with bad Wi-Fi.
 
-**[Download While We're Here on the App Store](https://apps.apple.com/us/app/while-were-here/id6810424599)** · [See the While We're Here conversation card app](/while-were-here/)
+**[Download While We're Here on the App Store](https://apps.apple.com/us/app/while-were-here-faith-cards/id6810424599?pt=128485870&ct=thanksgiving-questions&mt=8)** · [See the While We're Here conversation card app](/while-were-here/)
+
+Related: [Christian family dinner questions by age and season](/while-were-here/family-dinner-questions/) and a [free printable](/while-were-here/free-printable-questions/) if you want paper on the table.
 
 Want a game instead? Try these [Thanksgiving would you rather questions and table games](/blog/thanksgiving-would-you-rather-questions-and-table-games/). Planning Christmas too? I put together [Halloween and Christmas conversation games](/blog/halloween-christmas-conversation-games/) for the rest of the holidays.

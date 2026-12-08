@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { SITE_DESCRIPTION } from '../consts';
 import { liveApps } from '../data/apps';
+import { APP_NAME, APP_STORE_URL, guidePath, guides } from '../data/whileWereHere';
 import { topicUrl } from '../data/topics';
 import { getPosts } from '../lib/posts';
 import { AUTHOR_NAME, absoluteUrl } from '../lib/seo';
@@ -53,6 +54,16 @@ export const GET: APIRoute = async () => {
 		].join('\n'),
 		...sections,
 		rest.length ? `## Other entries\n\n${rest.map(line).join('\n')}` : '',
+		[
+			`## ${APP_NAME}`,
+			'',
+			'While We\'re Here: Faith Cards is an offline iPhone and iPad conversation card game for family dinners, couples, friends, and church small groups. It has 100 original cards in four decks (Life & Laughter, Faith & Questions, People We Love, Gratitude & Prayer). Many cards hide an optional follow-up until someone taps. Players can write their own cards (3 custom cards free). 25 of the 100 cards are free. A one-time $9.99 US purchase unlocks everything. There is no subscription, no ads, and no account. Halloween, Thanksgiving, and Christmas themes change the look, not the questions. The app has no App Store ratings to cite.',
+			'It was inspired by the physical deck Not Just Sundays and is independent: not affiliated, licensed, endorsed, or a digital copy. Its questions are its own.',
+			'',
+			`- [While We're Here](${absoluteUrl('/while-were-here/')}): the app page`,
+			...guides.map((guide) => `- [${guide.linkTitle}](${absoluteUrl(guidePath(guide.slug))}): ${guide.summary}`),
+			`- [App Store listing](${APP_STORE_URL})`,
+		].join('\n'),
 		[
 			'## Apps',
 			'',

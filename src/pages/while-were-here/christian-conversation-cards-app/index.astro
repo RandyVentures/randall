@@ -1,0 +1,239 @@
+---
+import { Image } from 'astro:assets';
+import shot from '../../../assets/while-were-here/christmas-conversation-game.png';
+import StoreCta from '../../../components/StoreCta.astro';
+import { guideSchemas } from '../../../data/whileWereHere';
+import { faqSchema } from '../../../lib/seo';
+import GuidePage from '../../../layouts/GuidePage.astro';
+
+const slug = 'christian-conversation-cards-app';
+const page = 'https://randyventures.com/while-were-here/christian-conversation-cards-app/';
+
+const decks = [
+	{
+		name: 'Life & Laughter',
+		text: 'The easy way in. Questions about ordinary life, the funny parts, and the stories people tell once they relax.',
+	},
+	{
+		name: 'Faith & Questions',
+		text: 'Room for belief, doubt, and the things a group rarely says at dinner. Built for an honest answer, including “I’m not sure.”',
+	},
+	{
+		name: 'People We Love',
+		text: 'The relationships around the table: family, friends, and the person who taught you something you still do.',
+	},
+	{
+		name: 'Gratitude & Prayer',
+		text: 'Thanks, and prayer when the group wants it. You choose the deck. Nothing in the app makes you pray out loud.',
+	},
+];
+
+const faqs = [
+	{
+		q: 'Is While We’re Here free?',
+		a: 'Twenty-five of the 100 cards are free, and you can write 3 custom cards at no charge. A one-time $9.99 purchase in the U.S. unlocks everything else. It is not a subscription. The price can vary by country.',
+	},
+	{
+		q: 'Does it work without a signal?',
+		a: 'Yes, once you are set up. Playing the cards works offline. Buying, restoring a purchase, and refreshing your purchase status need a connection.',
+	},
+	{
+		q: 'Do I need an account?',
+		a: 'No. There is no login, no ads, and no account. The cards you write stay on your device.',
+	},
+	{
+		q: 'Does the Christmas theme add Christmas questions?',
+		a: 'No. Halloween, Thanksgiving, and Christmas themes change how the app looks. They do not change the questions, and there is no separate Christmas question deck.',
+	},
+	{
+		q: 'Who is it for?',
+		a: 'Family dinners, couples, friends, and church small groups. One person can read the card out loud. Everyone else just answers, or passes.',
+	},
+	{
+		q: 'Is this the Not Just Sundays app?',
+		a: 'No. Not Just Sundays is a physical card deck made by someone else. While We’re Here is not affiliated with it, licensed by it, endorsed by it, or a digital copy of it. The questions in the app are original. There is an honest comparison on this site if the deck is what you were looking for.',
+	},
+];
+
+const deckListId = `${page}#decks`;
+const faqId = `${page}#faq`;
+const schema = guideSchemas(
+	slug,
+	[
+		{
+			'@type': 'ItemList',
+			'@id': deckListId,
+			name: 'Decks in While We’re Here: Faith Cards',
+			numberOfItems: decks.length,
+			itemListElement: decks.map((deck, index) => ({
+				'@type': 'ListItem',
+				position: index + 1,
+				name: deck.name,
+				description: deck.text,
+			})),
+		},
+		{ ...faqSchema(faqs), '@id': faqId },
+	],
+	faqId,
+);
+---
+
+<GuidePage slug={slug} schema={schema}>
+	<p>
+		While We’re Here: Faith Cards is a conversation card game I made for the phone that’s already in the
+		room. You draw a card, read the question out loud, and see where the table goes. It runs on iPhone and
+		iPad. It works offline after setup. It does not ask you to make an account.
+	</p>
+
+	<h2 id="decks">Four decks, 100 original cards</h2>
+	<p>
+		The library is 100 original questions in four decks. Twenty-five cards are open from the start, spread
+		across the decks, so you can try a real dinner before you pay for the rest.
+	</p>
+	<ul>
+		{decks.map((deck) => (
+			<li>
+				<strong>{deck.name}.</strong> {deck.text}
+			</li>
+		))}
+	</ul>
+	<p>
+		If you want questions you can use before you download anything, start with the
+		<a href="/while-were-here/christian-conversation-starters/">Christian conversation starters</a> or the
+		<a href="/while-were-here/family-dinner-questions/">family dinner questions</a>. Those lists live on this
+		site. The cards in the app are a separate set.
+	</p>
+
+	<h2>A follow-up, hidden until someone taps</h2>
+	<p>
+		Many cards have a second question. It stays hidden until someone taps to reveal it. A printed card has
+		to show everything at once. At a table, that second question is sometimes exactly right and sometimes
+		too much. The tap lets the group decide in the moment.
+	</p>
+	<p>
+		Passing is part of the game. If a card isn’t for tonight, you move on. Nobody has to explain.
+	</p>
+
+	<figure class="shot">
+		<Image
+			src={shot}
+			width={880}
+			alt="While We're Here on two iPhones in the Christmas appearance theme, with a conversation card and a control to show an optional follow-up"
+		/>
+		<figcaption>
+			The Christmas theme changes the colors and the little decorations. The question is still one of the
+			original cards. “Show follow-up” is how a hidden second question gets revealed.
+		</figcaption>
+	</figure>
+
+	<h2>Your own cards</h2>
+	<p>
+		You can write cards for the people actually sitting with you. Three custom cards are free. The one-time
+		purchase unlocks the rest of the app, including the full set of 100 cards and the rest of the custom
+		cards.
+	</p>
+
+	<h2>Offline, no account, no subscription</h2>
+	<p>
+		There is no login and no ads. After the app is on your phone, play doesn’t need a signal, which matters
+		at a relative’s house with bad Wi-Fi or on a drive through a dead zone. The App Store purchase and a
+		restore do need a connection. The full library is one payment, not a monthly plan.
+	</p>
+
+	<h2>What it costs</h2>
+	<p>
+		<strong>Free to start.</strong> 25 of the 100 cards, plus 3 custom cards. That’s enough for a real meal,
+		not a demo screen.
+	</p>
+	<p>
+		<strong>One unlock, once.</strong> $9.99 in the U.S. unlocks everything. Pricing can vary by region.
+		There is no subscription. Future cards added to the library are included in that same unlock.
+	</p>
+
+	<StoreCta slug={slug} />
+
+	<h2>Who it’s for</h2>
+	<h3>Family dinners</h3>
+	<p>
+		One parent reads. Kids can pass or answer. Pick Life &amp; Laughter or People We Love when the ages are
+		mixed. The <a href="/while-were-here/family-dinner-questions/">dinner questions by age</a> are there if
+		you want to choose before you open the app.
+	</p>
+	<h3>Couples</h3>
+	<p>
+		One card is a whole evening. The hidden follow-up is useful here: you only go deeper if you both want to.
+	</p>
+	<h3>Friends</h3>
+	<p>
+		The phone you already carry replaces a box you meant to bring. Draw a card while you wait for the rest
+		of the group, or when a night of small talk has run out of road.
+	</p>
+	<h3>Church small groups</h3>
+	<p>
+		Use it as the first ten minutes, not the whole study. Read the pass rule before the first card. Leaders
+		who want a script for tonight can use the
+		<a href="/while-were-here/small-group-icebreaker-questions/">small group icebreakers</a>.
+	</p>
+
+	<h2>Holiday themes change the look</h2>
+	<p>
+		Halloween, Thanksgiving, and Christmas themes are appearance themes. They dress the card for the season.
+		They do not add a Christmas question pack or a Halloween trivia set. If you’re looking for holiday
+		prompts to read yourself, the family dinner page has Christmas questions written for the table, separate
+		from the app’s decks.
+	</p>
+
+	<h2 id="faq">Questions</h2>
+	{
+		faqs.map((faq) => (
+			<div class="faq">
+				<h3>{faq.q}</h3>
+				<p>
+					{faq.q.startsWith('Is this the Not') ? (
+						<>
+							No. Not Just Sundays is a physical card deck made by someone else. While We’re Here is not
+							affiliated with it, licensed by it, endorsed by it, or a digital copy of it. The questions in
+							the app are original. There is an{' '}
+							<a href="/while-were-here/app-like-not-just-sundays/">honest comparison</a> on this site if the
+							deck is what you were looking for.
+						</>
+					) : (
+						faq.a
+					)}
+				</p>
+			</div>
+		))
+	}
+</GuidePage>
+
+<style>
+	.shot {
+		margin: 1.4rem 0 1.6rem;
+	}
+
+	.shot :global(img) {
+		width: 100%;
+		height: auto;
+		border-radius: var(--r-lg);
+	}
+
+	.shot figcaption {
+		margin-top: 0.55rem;
+		color: var(--muted);
+		font-family: var(--font-ui);
+		font-size: 0.92rem;
+		line-height: 1.45;
+	}
+
+	.faq {
+		margin: 0 0 1.1rem;
+	}
+
+	.faq h3 {
+		margin-bottom: 0.3rem;
+	}
+
+	.faq p {
+		margin: 0;
+	}
+</style>

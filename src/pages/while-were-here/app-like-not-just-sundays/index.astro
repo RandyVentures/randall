@@ -1,0 +1,139 @@
+---
+import StoreCta from '../../../components/StoreCta.astro';
+import { guideSchemas } from '../../../data/whileWereHere';
+import { faqSchema } from '../../../lib/seo';
+import GuidePage from '../../../layouts/GuidePage.astro';
+
+const slug = 'app-like-not-just-sundays';
+const page = 'https://randyventures.com/while-were-here/app-like-not-just-sundays/';
+
+const faqs = [
+	{
+		q: 'Is While We’re Here the official Not Just Sundays app?',
+		a: 'No. While We’re Here is an independent iPhone and iPad app. It is not affiliated with, licensed by, or endorsed by Not Just Sundays, and it is not a digital copy of that deck.',
+	},
+	{
+		q: 'Does the app include Not Just Sundays questions?',
+		a: 'No. Not Just Sundays’ questions belong to that deck. The 100 questions in While We’re Here are original.',
+	},
+	{
+		q: 'Where do the price and card count come from?',
+		a: 'As of December 2026, the Not Just Sundays website describes a 165-card game and lists The Original deck at $34. A second deck is sold separately. Their site is the source, and price and stock change.',
+	},
+];
+
+const schema = guideSchemas(slug, [{ ...faqSchema(faqs), '@id': `${page}#faq` }], `${page}#faq`);
+---
+
+<GuidePage slug={slug} schema={schema}>
+	<p slot="notice" class="notice">
+		<strong>Not affiliated.</strong> Not Just Sundays is a physical conversation-card deck made by someone else.
+		While We’re Here is my app. It is not their app, not licensed by them, not endorsed by them, and not a
+		digital copy of their cards. Their name is used here only so you can tell the two products apart.
+	</p>
+
+	<p>
+		People land on this page because they wanted cards that help a table talk about real life and faith, and
+		they hoped there was an app. There is an app. It is this one, and it is a different product from the deck
+		that inspired it. I came across <a href="https://notjustsundays.com">Not Just Sundays</a> and thought the
+		idea was right: give people a question, and let the card be the one who asked. Then I built the thing I
+		kept wishing I had in my pocket.
+	</p>
+
+	<h2>What each one is</h2>
+	<p>
+		Not Just Sundays is a physical deck. As of December 2026, <a href="https://notjustsundays.com">their site</a>
+		describes a 165-card game and lists The Original deck at $34. A second deck
+		is sold separately. Price, what’s in the box, and whether it’s in stock all change, so their site is the
+		place to check before you buy. I don’t sell their cards, and this page isn’t a storefront for them.
+	</p>
+	<p>
+		While We’re Here: Faith Cards is an offline conversation card game for iPhone and iPad. It has 100
+		original questions in four decks: Life &amp; Laughter, Faith &amp; Questions, People We Love, and
+		Gratitude &amp; Prayer. Many cards hide an optional follow-up until someone taps. You can write your own
+		cards, with 3 custom cards free. Twenty-five of the 100 cards are free. A one-time $9.99 purchase in the
+		U.S. unlocks everything. There is no subscription, no ads, and no account.
+	</p>
+	<p>
+		The app also has Halloween, Thanksgiving, and Christmas appearance themes. Those change the look of the
+		card. They do not add a holiday question pack, and they are not a seasonal version of anyone else’s deck.
+	</p>
+
+	<h2>Where the physical deck is the better choice</h2>
+	<p>I’m not going to pretend a phone beats cardboard at the things cardboard is for.</p>
+	<ul>
+		<li>
+			<strong>It’s tactile.</strong> You can spread the cards, pass the stack, and leave them on the table.
+			A phone is one person’s device, even when everyone is talking.
+		</li>
+		<li>
+			<strong>There is no screen.</strong> If your rule for dinner is phones face-down in the middle, a deck
+			keeps that rule. An app breaks it, even when the app is the thing you’re gathered around.
+		</li>
+		<li>
+			<strong>It’s a gift.</strong> You can wrap a deck and hand it to someone. An App Store link is not the
+			same object. If you want to give the physical game, buy it from them.
+		</li>
+	</ul>
+	<p>
+		Their site, as of December 2026, also shows a larger card count than my app: 165 cards there, 100 original
+		cards here. If what you want is the biggest stack of faith conversation cards on the table, the deck is
+		the one to look at. I’m glad that product exists. I am not the person who made it.
+	</p>
+
+	<h2>Where the app fits instead</h2>
+	<p>
+		The moments I kept missing were not a set table with a box in reach. They were the car, a parking lot
+		before small group, a Tuesday after the kids were down. The phone was there. The deck was at home.
+	</p>
+	<ul>
+		<li>You can try 25 cards before you pay anything.</li>
+		<li>The full unlock is one payment of $9.99 in the U.S., not a subscription.</li>
+		<li>A follow-up question can stay hidden until the group is ready. A printed card shows its whole face.</li>
+		<li>You can write cards for your own people. Three of those are free.</li>
+		<li>After setup, play works offline. There’s no account to create.</li>
+	</ul>
+	<p>
+		Those are different jobs. A deck you give as a gift and an app you already have in your pocket can both
+		be worth owning. One is not a download of the other.
+	</p>
+
+	<StoreCta slug={slug} note="25 original cards are free. This is not a Not Just Sundays download." />
+
+	<h2>What I will not do on this page</h2>
+	<p>
+		I don’t use their logo, their card art, or their questions. I don’t imply that they made this app, reviewed
+		it, or partnered on it. If you want their game, go to
+		<a href="https://notjustsundays.com">notjustsundays.com</a>. If you want mine, the App Store link above is
+		the one.
+	</p>
+	<p>
+		The longer story of why I built it is in the
+		<a href="/blog/while-were-here-conversation-card-app/">launch post</a>. The feature list, price, and the
+		four decks are on the <a href="/while-were-here/christian-conversation-cards-app/">app page</a>.
+	</p>
+
+	<h2 id="faq">Questions</h2>
+	{
+		faqs.map((faq) => (
+			<div class="faq">
+				<h3>{faq.q}</h3>
+				<p>{faq.a}</p>
+			</div>
+		))
+	}
+</GuidePage>
+
+<style>
+	.faq {
+		margin: 0 0 1.1rem;
+	}
+
+	.faq h3 {
+		margin-bottom: 0.3rem;
+	}
+
+	.faq p {
+		margin: 0;
+	}
+</style>

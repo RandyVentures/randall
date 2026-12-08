@@ -1,0 +1,69 @@
+---
+import type { Prompt } from '../data/whileWereHere';
+
+interface Props {
+	prompts: Prompt[];
+	start?: number;
+}
+
+const { prompts, start = 1 } = Astro.props;
+---
+
+<ol class="q-list" start={start}>
+	{
+		prompts.map((prompt) => (
+			<li>
+				<p class="q-text">{prompt.text}</p>
+				{prompt.follow && (
+					<p class="q-follow">
+						<span class="q-follow-label">Optional follow-up</span>
+						{prompt.follow}
+					</p>
+				)}
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	.q-list {
+		margin: 0.4rem 0 1.5rem;
+		padding-left: 1.35rem;
+	}
+
+	.q-list li {
+		margin: 0 0 0.95rem;
+		break-inside: avoid;
+		page-break-inside: avoid;
+	}
+
+	.q-list li::marker {
+		font-family: var(--font-mono);
+		color: var(--accent-ink);
+		font-weight: 600;
+	}
+
+	.q-text {
+		margin: 0;
+		font-family: var(--font-prose);
+		font-size: 1.18rem;
+		line-height: 1.45;
+	}
+
+	.q-follow {
+		margin: 0.28rem 0 0;
+		color: var(--ink-2);
+		font-size: 0.98rem;
+		line-height: 1.45;
+	}
+
+	.q-follow-label {
+		display: inline-block;
+		margin-right: 0.45rem;
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+</style>
