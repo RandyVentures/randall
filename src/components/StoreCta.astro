@@ -1,0 +1,34 @@
+---
+import { campaignUrl } from '../data/whileWereHere';
+
+interface Props {
+	/** Page slug or other short campaign token. Becomes the App Store `ct` parameter. */
+	slug: string;
+	note?: string;
+}
+
+const { slug, note = 'iPhone and iPad. 25 of 100 cards are free. No account.' } = Astro.props;
+const href = campaignUrl(slug);
+---
+
+<p class="store-cta no-print">
+	<a class="button" href={href} target="_blank" rel="noopener" aria-label="Try 25 cards free in While We're Here on the App Store">
+		Try 25 cards free
+	</a>
+	<span class="store-cta-note">{note}</span>
+</p>
+
+<style>
+	.store-cta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.8rem 1rem;
+		margin: 1.25rem 0 0;
+	}
+
+	.store-cta-note {
+		color: var(--muted);
+		font-size: 0.92rem;
+	}
+</style>

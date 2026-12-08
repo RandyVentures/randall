@@ -1,0 +1,244 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import StoreCta from '../components/StoreCta.astro';
+import { APP_PATH, APP_STORE_ID, guideBySlug, guidePath, guideOgPath, guides } from '../data/whileWereHere';
+import { absoluteUrl } from '../lib/seo';
+
+interface Props {
+	slug: string;
+	schema: Record<string, unknown>[];
+	printable?: boolean;
+}
+
+const { slug, schema, printable = false } = Astro.props;
+const guide = guideBySlug(slug);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const withBase = (path: string) => `${base}${path}`;
+const path = guidePath(slug);
+const others = guides.filter((item) => item.slug !== slug);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={guide.title}
+			description={guide.description}
+			ogImage={withBase(guideOgPath(slug))}
+			imageAlt={guide.h1}
+			schema={schema}
+		/>
+		<meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />
+	</head>
+	<body>
+		<Header />
+		<main id="main" class:list={['guide', printable && 'print-sheet']}>
+			{
+				printable && (
+					<p class="print-only print-brand">
+						While We're Here · Free printable questions · {absoluteUrl(path)}
+					</p>
+				)
+			}
+			<header class="guide-head">
+				<nav class="crumbs" aria-label="Breadcrumb">
+					<a href={withBase('/')}>Home</a>
+					<span class="sep" aria-hidden="true">/</span>
+					<a href={withBase(APP_PATH)}>While We're Here</a>
+					<span class="sep" aria-hidden="true">/</span>
+					<span class="current" aria-current="page">{guide.crumb}</span>
+				</nav>
+				<slot name="notice" />
+				<h1>{guide.h1}</h1>
+				<p class="lead">{guide.lead}</p>
+				<StoreCta slug={slug} />
+			</header>
+			<div class="guide-copy">
+				<slot />
+			</div>
+			<nav class="related no-print" aria-labelledby="related-guides">
+				<h2 id="related-guides">More ways to use a question</h2>
+				<ul>
+					<li><a href={withBase(APP_PATH)}>While We're Here, the app</a></li>
+					{
+						others.map((item) => (
+							<li>
+								<a href={withBase(guidePath(item.slug))}>{item.linkTitle}</a>
+								<span> — {item.summary}</span>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+		</main>
+		<Footer />
+		{
+			printable && (
+				<script is:inline>
+					document.addEventListener('click', (event) => {
+						const target = event.target;
+						if (target instanceof Element && target.closest('#print-questions')) window.print();
+					});
+				</script>
+			)
+		}
+	</body>
+</html>
+
+<style>
+	.guide-head,
+	.guide-copy,
+	.related {
+		max-width: 42rem;
+	}
+
+	.guide-head {
+		display: grid;
+		gap: 0.85rem;
+		padding-bottom: 0.5rem;
+	}
+
+	.guide-head h1 {
+		margin: 0;
+		font-size: clamp(2.2rem, 5vw, 3.5rem);
+		font-weight: 520;
+		line-height: 1.05;
+	}
+
+	.guide-head .lead {
+		margin: 0;
+	}
+
+	.guide-copy {
+		font-family: var(--font-prose);
+		font-size: 1.12rem;
+		line-height: 1.7;
+	}
+
+	.guide-copy :global(h2) {
+		margin: 2.4rem 0 0.7rem;
+		font-size: clamp(1.55rem, 2.6vw, 2rem);
+	}
+
+	.guide-copy :global(h3) {
+		margin: 1.6rem 0 0.45rem;
+		font-size: 1.28rem;
+	}
+
+	.guide-copy :global(p) {
+		margin: 0 0 1rem;
+	}
+
+	.guide-copy :global(a) {
+		color: var(--accent-ink);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.16em;
+	}
+
+	.guide-copy :global(ul),
+	.guide-copy :global(ol.plain) {
+		margin: 0 0 1.2rem;
+		padding-left: 1.2rem;
+	}
+
+	.guide-copy :global(li) {
+		margin: 0 0 0.45rem;
+	}
+
+	.guide-head :global(.notice) {
+		margin: 0;
+		padding: 0.95rem 1.05rem;
+		border: 1px solid var(--line-2);
+		border-left: 4px solid var(--accent);
+		border-radius: var(--r-md);
+		background: var(--surface);
+		font-family: var(--font-ui);
+		font-size: 1.02rem;
+		line-height: 1.55;
+	}
+
+	.guide-copy :global(.callout) {
+		margin: 1.2rem 0 1.6rem;
+		padding: 1rem 1.1rem;
+		border: 1px solid var(--line);
+		border-radius: var(--r-md);
+		background: var(--surface);
+		font-family: var(--font-ui);
+		font-size: 0.98rem;
+	}
+
+	.related {
+		margin-top: 2.8rem;
+		padding-top: 1.4rem;
+		border-top: 1px solid var(--line);
+		font-family: var(--font-ui);
+	}
+
+	.related h2 {
+		margin: 0 0 0.7rem;
+		font-size: 1.25rem;
+	}
+
+	.related ul {
+		margin: 0;
+		padding-left: 1.1rem;
+	}
+
+	.related li {
+		margin: 0 0 0.4rem;
+	}
+
+	.related span {
+		color: var(--muted);
+	}
+
+	.print-only {
+		display: none;
+	}
+
+	@media print {
+		:global(body:has(.print-sheet)) {
+			background: #fff !important;
+		}
+
+		:global(body:has(.print-sheet)::before),
+		:global(body:has(.print-sheet) .masthead),
+		:global(body:has(.print-sheet) .site-footer),
+		:global(body:has(.print-sheet) .skip-link),
+		:global(body:has(.print-sheet) .no-print) {
+			display: none !important;
+		}
+
+		.print-sheet .print-only {
+			display: block;
+			margin: 0 0 0.6rem;
+			font-family: var(--font-ui);
+			font-size: 11pt;
+		}
+
+		.print-sheet {
+			max-width: none;
+			padding-top: 0;
+		}
+
+		.print-sheet .crumbs {
+			display: none;
+		}
+
+		.print-sheet .guide-head h1 {
+			font-size: 22pt;
+		}
+
+		.print-sheet .guide-copy,
+		.print-sheet .guide-head {
+			max-width: none;
+			color: #111;
+		}
+
+		@page {
+			margin: 0.6in;
+		}
+	}
+</style>

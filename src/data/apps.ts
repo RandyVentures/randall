@@ -78,10 +78,10 @@ export const apps: AppEntry[] = [
 	},
 	{
 		name: "While We're Here",
-		tagline: 'Conversation cards for real tables',
+		tagline: 'Christian conversation cards for dinners and small groups',
 		category: 'Lifestyle',
 		status: 'live',
-		url: 'https://apps.apple.com/us/app/while-were-here/id6810424599',
+		url: 'https://apps.apple.com/us/app/while-were-here-faith-cards/id6810424599',
 		page: '/while-were-here/',
 		icon: whileWereHere,
 	},
@@ -229,6 +229,15 @@ export const productSites: ProductSite[] = [
 		status: 'live',
 		site: 'https://randyventures.com/sousbook/',
 		siteLabel: 'Sousbook recipe organizer for iPhone and iPhone Duo',
+	},
+	{
+		name: "While We're Here",
+		appName: "While We're Here",
+		description:
+			'An offline Christian conversation card game for iPhone and iPad. 100 original questions in four decks for family dinners, couples, friends, and church small groups. 25 cards are free; a one-time purchase unlocks the rest. No subscription, ads, or account.',
+		status: 'live',
+		site: 'https://randyventures.com/while-were-here/',
+		siteLabel: "While We're Here Christian conversation cards for iPhone and iPad",
 	},
 	{
 		name: 'Mandalo',

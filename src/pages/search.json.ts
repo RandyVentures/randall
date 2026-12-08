@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getImage } from 'astro:assets';
 import { apps } from '../data/apps';
+import { guidePath, guides } from '../data/whileWereHere';
 import { primaryTone } from '../data/tags';
 import { topics, topicUrl } from '../data/topics';
 import { entryNumbers, getPosts, postUrl, withBase } from '../lib/posts';
@@ -37,6 +38,8 @@ export const GET: APIRoute = async () => {
 			})),
 			apps: appIndex,
 			pages: [
+				{ t: "While We're Here", d: 'Christian conversation cards for family dinners', u: withBase('/while-were-here/') },
+				...guides.map((guide) => ({ t: guide.linkTitle, d: guide.summary, u: withBase(guidePath(guide.slug)) })),
 				{ t: 'The log', d: 'Every entry, newest first', u: withBase('/blog/') },
 				{ t: 'Topics', d: 'The log by subject', u: withBase('/topics/') },
 				...topics.map((topic) => ({ t: `Topic: ${topic.name}`, d: topic.description, u: withBase(topicUrl(topic.tag)) })),

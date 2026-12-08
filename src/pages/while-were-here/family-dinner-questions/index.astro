@@ -1,0 +1,173 @@
+---
+import QuestionList from '../../../components/QuestionList.astro';
+import StoreCta from '../../../components/StoreCta.astro';
+import { type Prompt, guideSchemas, itemListSchema } from '../../../data/whileWereHere';
+import GuidePage from '../../../layouts/GuidePage.astro';
+
+const slug = 'family-dinner-questions';
+
+const groups: { id: string; title: string; intro: string; prompts: Prompt[] }[] = [
+	{
+		id: 'little-kids',
+		title: 'Little kids',
+		intro: 'Keep these concrete and short. If a four-year-old answers “pizza,” that answer counts. You can ask one follow-up, then let them go back to eating.',
+		prompts: [
+			{ text: 'What was the best tiny part of today?', follow: 'Who was there when it happened?' },
+			{ text: 'Who made you laugh today?' },
+			{ text: 'If you cooked dinner tomorrow, what would we eat?' },
+			{ text: 'Which animal would you like to be for one afternoon, and what would you do?' },
+			{ text: 'Who do you like to sit next to, and what’s good about that seat?' },
+			{ text: 'What’s something from today you want to say thank you for?' },
+		],
+	},
+	{
+		id: 'school-age',
+		title: 'School-age kids',
+		intro: 'They can handle a story if it stays about their actual week. Skip anything that asks them to perform a spiritual answer for the adults.',
+		prompts: [
+			{ text: 'What’s something you learned this week that you could teach us?', follow: 'Can you show us the first step?' },
+			{ text: 'Who’s a friend you wish the rest of us knew a little better?' },
+			{ text: 'When did you help someone without anybody asking you to?' },
+			{ text: 'What’s a family rule you’d keep, and one you’d change?' },
+			{ text: 'What made you feel brave this month, even a little?' },
+			{ text: 'If we had one extra hour tomorrow, how should we spend it?' },
+		],
+	},
+	{
+		id: 'teens',
+		title: 'Teens',
+		intro: 'Ask, then stop talking. A teenager will not go deeper while an adult is still explaining the question. One of these is plenty for a night.',
+		prompts: [
+			{ text: 'What’s something adults keep asking you that misses the point?', follow: 'What would you rather be asked?' },
+			{ text: 'Where do you feel most like yourself?' },
+			{ text: 'Who do you go to when you don’t want advice, just company?' },
+			{ text: 'What’s a belief you’re still working out?' },
+			{ text: 'When did you choose the kind thing instead of the easy thing?' },
+			{ text: 'What’s one part of this family you want us to still be doing in ten years?' },
+		],
+	},
+	{
+		id: 'whole-table',
+		title: 'The whole table',
+		intro: 'These work when ages are mixed, if you let the youngest answer in their own size. Adults should not out-story the kids.',
+		prompts: [
+			{ text: 'What’s a story about this family that a new person should hear?' },
+			{ text: 'Who taught you how to apologize?', follow: 'Did it stick?' },
+			{ text: 'When did this table feel like the right place to be?' },
+			{ text: 'What’s something ordinary we do that you’d miss if it stopped?' },
+			{ text: 'Who have we not invited in a while?' },
+			{ text: 'What’s one hope you have for the people in this room?' },
+		],
+	},
+	{
+		id: 'ordinary-nights',
+		title: 'Ordinary nights',
+		intro: 'Tuesday is the night that builds the habit. You don’t need a holiday, a candle, or a speech. Ask after people have started eating.',
+		prompts: [
+			{ text: 'What happened today that nobody has asked you about yet?' },
+			{ text: 'What’s one thing we can leave outside this room for the length of the meal?' },
+			{ text: 'Who needs a check-in from us this week, and who is going to do it?' },
+		],
+	},
+	{
+		id: 'christmas',
+		title: 'Christmas',
+		intro: 'These are about people and the way your house does December. They are not a trivia quiz, and they are not a Christmas question deck inside the app. Holiday themes in While We’re Here change the look of the cards, not the questions.',
+		prompts: [
+			{ text: 'Who always saves you a seat?', follow: 'What happens if you get there first?' },
+			{ text: 'Who started that tradition?', follow: 'Do they know you still do it?' },
+			{ text: 'When did someone make room for you this year?' },
+			{ text: 'What’s a Christmas job in this family that everyone pretends is easy?' },
+			{ text: 'Which dish, song, or ornament would you rescue first?' },
+			{ text: 'What’s a Christmas you remember for the people, not the presents?' },
+			{
+				text: 'Who do you wish could pull up a chair tonight?',
+				follow: 'What’s one story about them the rest of us should know?',
+			},
+			{ text: 'What’s one December habit you want to keep small on purpose?' },
+		],
+	},
+	{
+		id: 'on-the-road',
+		title: 'Summer, and the car',
+		intro: 'The car is a good table. Nobody has to make eye contact, and a short question fills a stretch of highway better than another screen.',
+		prompts: [
+			{ text: 'What’s a trip we should take again, even if part of it went wrong?', follow: 'What would you skip next time?' },
+			{ text: 'Window or aisle, and who do you want in the next seat?' },
+			{ text: 'What’s something you want to do outside before the season turns?' },
+		],
+	},
+];
+
+const all = groups.flatMap((group) => group.prompts);
+if (all.length < 30) throw new Error(`Expected a full dinner list, got ${all.length}`);
+const required = ['Who always saves you a seat?', 'Who started that tradition?', 'When did someone make room for you this year?'];
+for (const line of required) {
+	if (!all.some((prompt) => prompt.text === line)) throw new Error(`Missing Christmas question: ${line}`);
+}
+
+const listId = 'https://randyventures.com/while-were-here/family-dinner-questions/#questions';
+const schema = guideSchemas(slug, [itemListSchema(listId, 'Christian family dinner questions', all)], listId);
+const starts = groups.map((_, index) => 1 + groups.slice(0, index).reduce((sum, group) => sum + group.prompts.length, 0));
+---
+
+<GuidePage slug={slug} schema={schema}>
+	<p>
+		A good dinner question is one a child can answer and a grandparent doesn’t have to fake. Ask it after
+		people have food. Answer it yourself first, and keep your answer shorter than you want it to be. Then
+		wait. The silence is not a problem yet.
+	</p>
+	<p>
+		Everything below is written for this page. It is not a dump of the app’s cards. If you want a single
+		Christmas question with a little more around it, I posted one for
+		<a href="/blog/blogmas-day-01-ask-a-better-christmas-question/">Blogmas Day 1</a>: a tradition you’d keep
+		even if nobody else remembered where it came from.
+	</p>
+
+	<div id="questions">
+		{
+			groups.map((group, index) => (
+				<section aria-labelledby={group.id}>
+					<h2 id={group.id}>{group.title}</h2>
+					<p>{group.intro}</p>
+					<QuestionList prompts={group.prompts} start={starts[index]} />
+				</section>
+			))
+		}
+	</div>
+
+	<StoreCta slug={slug} />
+
+	<h2>Thanksgiving, without repeating the whole list</h2>
+	<p>
+		For the long holiday meal I already wrote
+		<a href="/blog/thanksgiving-questions-for-kids-adults-and-the-whole-table/">60 Thanksgiving questions for kids, adults, and the whole table</a>,
+		and a separate set of
+		<a href="/blog/thanksgiving-would-you-rather-questions-and-table-games/">would-you-rather questions and table games</a>.
+		Use those when you want a stack. Use one question from the lists above when you want the meal to stay a meal.
+	</p>
+
+	<h2>A mixed-faith table</h2>
+	<p>
+		A lot of Christian families don’t have a uniformly Christian table. A partner is unsure. A teenager is
+		angry at church. A guest is Jewish, Muslim, or done with all of it and still came to dinner. The goal of
+		the question is that they can stay.
+	</p>
+	<ul>
+		<li>Lead with people and stories. “Who always saves you a seat?” works for everyone. A question that assumes a shared testimony does not.</li>
+		<li>Don’t ask anyone to pray out loud. If you pray as a household, say so and let a guest sit quietly. Offer it. Don’t assign it.</li>
+		<li>Say the pass rule before you start. “You can pass” is more convincing when you say it first, and then let a pass stand.</li>
+		<li>Skip Faith &amp; Questions if the room isn’t there. Life, people, and gratitude are still Christian hospitality. They don’t have to mention God to be kind.</li>
+		<li>If someone gives you a real answer you disagree with, thank them. Dinner is a bad place for a rebuttal and a good place to ask, “Want to say more about that?”</li>
+	</ul>
+	<p>
+		Church groups that want a leader’s version of the same idea, with a clock, can use the
+		<a href="/while-were-here/small-group-icebreaker-questions/">small group icebreakers</a>. A shorter set
+		you can print is on the <a href="/while-were-here/free-printable-questions/">printable page</a>.
+	</p>
+	<p>
+		When the paper is in the recycling and you still want a question in your pocket,
+		<a href="/while-were-here/christian-conversation-cards-app/">While We’re Here</a> is the app: 100 original
+		cards, 25 free, offline once it’s set up.
+	</p>
+</GuidePage>

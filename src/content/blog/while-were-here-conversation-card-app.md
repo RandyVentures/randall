@@ -7,13 +7,13 @@ tags: ['apps', 'family', 'faith']
 heroImage: '../../assets/hero-while-were-here.svg'
 ---
 
-**[While We're Here](https://apps.apple.com/us/app/while-were-here/id6810424599) is live on the App Store today.** It's a conversation card game for iPhone and iPad — you draw a card, ask the question out loud, and see where the table goes. Twenty-five of the hundred cards are free.
+**[While We're Here](https://apps.apple.com/us/app/while-were-here-faith-cards/id6810424599?pt=128485870&ct=launch-post&mt=8) is live on the App Store today.** It's a conversation card game for iPhone and iPad — you draw a card, ask the question out loud, and see where the table goes. Twenty-five of the hundred cards are free.
 
 Here's how it got started, including the part most launch posts leave out: somebody else's product showed me it would work.
 
 ## The deck that started it
 
-A while back I came across [Not Just Sundays](https://notjustsundays.com), a physical deck of faith-and-life conversation cards — 150 cards across three levels, plus wildcards, made by an independent creator. I'm not affiliated with them in any way. I just think the idea is right.
+A while back I came across [Not Just Sundays](https://notjustsundays.com), a physical deck of faith-and-life conversation cards — 165 cards across three levels, plus wildcards, as of December 2026, made by an independent creator. I'm not affiliated with them in any way. I just think the idea is right.
 
 What the deck gets right is the hardest part, and it isn't the questions. It's giving somebody permission. Nobody at a dinner table wants to be the person who says "so what are you actually afraid of right now?" out of nowhere. But if a card says it, the card is the one being awkward, and everyone else gets to answer. That's the whole mechanic. If you want the tactile version — cards you can spread on an actual table, no screens involved — go buy theirs. It's a genuinely good product and a deck does some things an app never will.
 
@@ -52,12 +52,14 @@ And if what you actually want is cards on a table with the phones face-down in t
 
 ## Try it
 
-[While We're Here on the App Store →](https://apps.apple.com/us/app/while-were-here/id6810424599)
+[While We're Here on the App Store →](https://apps.apple.com/us/app/while-were-here-faith-cards/id6810424599?pt=128485870&ct=launch-post&mt=8)
 
 Twenty-five cards, free, no account. Take it to one dinner and see if the table stays at the table.
 
 Hosting this year? Here are [60 Thanksgiving questions for kids, adults and the whole table](/blog/thanksgiving-questions-for-kids-adults-and-the-whole-table/).
 
 There's also a [page here on the site](/while-were-here/) with the full feature list, pricing, support and the privacy policy.
+
+Related: [Christian conversation starters](/while-were-here/christian-conversation-starters/), [family dinner questions](/while-were-here/family-dinner-questions/), [small group icebreakers](/while-were-here/small-group-icebreaker-questions/), a [free printable](/while-were-here/free-printable-questions/), and an [honest comparison with Not Just Sundays](/while-were-here/app-like-not-just-sundays/) if the deck is what you were looking for.
 
 More than small talk. More than Sunday.

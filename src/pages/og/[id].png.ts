@@ -1,6 +1,7 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { primaryTone, toneFor } from '../../data/tags';
 import { topics } from '../../data/topics';
+import { guides } from '../../data/whileWereHere';
 import { type CardOptions, renderCard } from '../../lib/og';
 import { entryNumbers, getPosts, hasRasterHero } from '../../lib/posts';
 
@@ -38,6 +39,24 @@ export const getStaticPaths: GetStaticPaths = async () => {
 				},
 			};
 		}),
+		{
+			id: 'wwh',
+			card: {
+				label: "While We're Here",
+				title: 'Christian conversation cards for family dinners.',
+				tone: 'gold',
+				seed: 'while-were-here',
+			},
+		},
+		...guides.map((guide) => ({
+			id: `wwh-${guide.slug}`,
+			card: {
+				label: "While We're Here",
+				title: guide.h1,
+				tone: 'gold' as const,
+				seed: guide.slug,
+			},
+		})),
 		...posts
 			.filter((post) => !hasRasterHero(post))
 			.map((post) => {

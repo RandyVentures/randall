@@ -1,0 +1,173 @@
+---
+import QuestionList from '../../../components/QuestionList.astro';
+import StoreCta from '../../../components/StoreCta.astro';
+import { type Prompt, guideSchemas, itemListSchema } from '../../../data/whileWereHere';
+import GuidePage from '../../../layouts/GuidePage.astro';
+
+const slug = 'christian-conversation-starters';
+const groups: { id: string; title: string; kicker: string; intro: string; prompts: Prompt[] }[] = [
+	{
+		id: 'start-light',
+		title: 'Start light',
+		kicker: 'Easy to answer, even for a guest',
+		intro: 'Use these when people are still finding their seats. A light question is not a waste of time. It tells the room that nobody is about to be put on the spot.',
+		prompts: [
+			{ text: 'What’s something small that made this week better?', follow: 'Who else noticed it?' },
+			{ text: 'What’s a sound in your house that means people are home?' },
+			{
+				text: 'When did you last laugh hard enough that you had to put down what you were holding?',
+				follow: 'Who were you with?',
+			},
+			{ text: 'What’s a meal you would happily eat every Tuesday?' },
+			{ text: 'What’s a chore you pretend to dislike and secretly don’t mind?' },
+			{ text: 'If this group had a mascot, which animal gets the job, and why?' },
+			{ text: 'What’s something you were sure about as a kid that turned out wonderfully wrong?' },
+			{ text: 'Where do you tell the truth more easily: a car, a porch, or a kitchen?' },
+		],
+	},
+	{
+		id: 'stories-and-gratitude',
+		title: 'Stories and gratitude',
+		kicker: 'People, not opinions',
+		intro: 'These stay with a person or a memory. They work at a family table and in a small group that is still getting to know each other.',
+		prompts: [
+			{ text: 'Who taught you how to do something you still do?', follow: 'Have you ever told them it stuck?' },
+			{ text: 'What’s a kindness you received that the other person has probably forgotten?' },
+			{ text: 'When did someone make room for you, with a seat, a plan, or a conversation?' },
+			{ text: 'What’s a family story people tell so often you could finish it for them?' },
+			{ text: 'Who is easy to thank, and who do you forget to thank?' },
+			{ text: 'What’s something you have now that you once hoped for out loud?' },
+			{ text: 'What’s a place that feels like yours even if your name isn’t on the door?' },
+			{ text: 'When did you get to be the one who showed up for somebody else?' },
+		],
+	},
+	{
+		id: 'faith-and-doubt',
+		title: 'Faith and doubt',
+		kicker: 'Room for an unfinished answer',
+		intro: 'Ask these only after the room has warmed up, and say out loud that “I’m not sure” is a complete answer. Doubt is not a problem to fix before dessert.',
+		prompts: [
+			{
+				text: 'What’s a question about God you’re still sitting with?',
+				follow: 'Do you want an answer, or company while you hold it?',
+			},
+			{ text: 'When has your faith felt more like a habit than a hope, and what did you do with that?' },
+			{ text: 'What’s a line from a song, a prayer, or Scripture that you keep coming back to?' },
+			{ text: 'Where do you feel close to God that isn’t a church building?' },
+			{ text: 'What’s a belief you hold more gently than you used to?' },
+			{ text: 'When did a doubt turn out to be the honest start of something better?' },
+			{ text: 'What’s a way you practice faith on a weekday that would look ordinary to a neighbor?' },
+			{ text: 'Who showed you that faith can be kind?' },
+		],
+	},
+	{
+		id: 'prayer',
+		title: 'Prayer, and one step deeper',
+		kicker: 'Only if the group wants it',
+		intro: 'One of these is enough. Read it, leave a little silence, and don’t collect a lesson at the end. If you pray, keep it to a few sentences in ordinary words.',
+		prompts: [
+			{
+				text: 'What are you carrying into this week that you haven’t said out loud?',
+				follow: 'Is there one small part of it we can help hold?',
+			},
+			{ text: 'Who do you keep meaning to pray for, and what’s one sentence you’d actually say?' },
+			{ text: 'What’s a forgiveness you are not finished with?' },
+			{ text: 'Where do you need courage that doesn’t look impressive from the outside?' },
+			{ text: 'What’s one thing you want the people in this room to know without having to perform it?' },
+			{
+				text: 'If you could ask for one quiet change this month, what would it be?',
+				follow: 'What’s a first step that isn’t a speech?',
+			},
+		],
+	},
+];
+
+const all = groups.flatMap((group) => group.prompts);
+if (all.length !== 30) throw new Error(`Expected 30 conversation starters, got ${all.length}`);
+
+const listId = 'https://randyventures.com/while-were-here/christian-conversation-starters/#questions';
+const schema = guideSchemas(
+	slug,
+	[itemListSchema(listId, 'Christian conversation starters', all)],
+	listId,
+);
+
+const starts = groups.map((_, index) => 1 + groups.slice(0, index).reduce((sum, group) => sum + group.prompts.length, 0));
+---
+
+<GuidePage slug={slug} schema={schema}>
+	<p>
+		These are original questions for this page. They are not the cards inside the app. You can read them from
+		your phone, copy a few onto a card, or print the shorter
+		<a href="/while-were-here/free-printable-questions/">free printable</a>. If you’d rather have a deck on
+		your phone, <a href="/while-were-here/christian-conversation-cards-app/">While We’re Here</a> has 100
+		original cards of its own.
+	</p>
+
+	<h2>How to run them</h2>
+	<p>You need one reader and a little patience. Everybody else just needs a seat.</p>
+	<ol class="plain">
+		<li>Tell the room the pass rule before the first question: “Pass” is a full answer. Nobody explains why, and nobody comes back to them.</li>
+		<li>Answer first, in under half a minute. Your answer sets the depth. A short, ordinary answer gives everyone else permission to be ordinary too.</li>
+		<li>Read the question twice. The second time, people actually hear it.</li>
+		<li>Stay with a good answer. Five or six minutes on one question beats a lap around the list.</li>
+		<li>Offer the follow-up only if the table is still in it. The follow-up is optional on purpose. Skipping it is not a failure.</li>
+		<li>Stop while people still want one more. That is how you get invited to do this again.</li>
+	</ol>
+
+	<div id="questions">
+		{
+			groups.map((group, index) => (
+				<section aria-labelledby={group.id}>
+					<h2 id={group.id}>{group.title}</h2>
+					<p class="kicker-line">{group.kicker}</p>
+					<p>{group.intro}</p>
+					<QuestionList prompts={group.prompts} start={starts[index]} />
+				</section>
+			))
+		}
+	</div>
+
+	<StoreCta slug={slug} />
+
+	<h2>For families</h2>
+	<p>
+		With kids at the table, stay in “Start light” and “Stories and gratitude.” Let a child draw the next number
+		even if they pass on answering. Parents go first so the kids hear that a short answer counts. Save faith
+		and prayer questions for a night when the younger ones are in bed, or ask them in a way a child can join:
+		“What’s something we can say thank you for?” is enough.
+	</p>
+	<p>
+		More prompts sorted by age, including Christmas, are on the
+		<a href="/while-were-here/family-dinner-questions/">family dinner questions</a> page.
+	</p>
+
+	<h2>For couples</h2>
+	<p>
+		Pick one question, not five. Ask it on a walk or after the dishes, when neither of you is trying to solve
+		the other person’s day. The follow-up is for curiosity. If you hear yourself starting a fix, stop and ask
+		whether they wanted a fix. Most nights, one honest answer is the whole conversation.
+	</p>
+
+	<h2>For church small groups</h2>
+	<p>
+		Week one belongs in the light tier. People came to see if this group is safe, and a tender question too
+		early teaches them that it isn’t. Move to stories once names stick. Use the faith and prayer tiers when
+		the group has already asked for that kind of night, not as a surprise.
+	</p>
+	<p>
+		Leaders who want a ready order, a time limit, and a pass rule spelled out can use the
+		<a href="/while-were-here/small-group-icebreaker-questions/">small group icebreakers</a>.
+	</p>
+</GuidePage>
+
+<style>
+	.kicker-line {
+		margin-top: -0.2rem;
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+</style>

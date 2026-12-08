@@ -163,6 +163,8 @@ If the table wants to keep talking after the questions run out, pass a phone aro
 
 25 cards are free across all four decks. One one-time purchase unlocks all 100 and unlimited custom cards. No subscription.
 
-**[Download While We're Here on the App Store](https://apps.apple.com/us/app/while-were-here/id6810424599)**
+**[Download While We're Here on the App Store](https://apps.apple.com/us/app/while-were-here-faith-cards/id6810424599?pt=128485870&ct=thanksgiving-games&mt=8)**
+
+Related: [small group icebreakers](/while-were-here/small-group-icebreaker-questions/) and [Christian conversation starters](/while-were-here/christian-conversation-starters/) if the table wants questions instead of a game.
 
 Still want more? Here are [60 Thanksgiving conversation questions](/blog/thanksgiving-questions-for-kids-adults-and-the-whole-table/) and some [Halloween and Christmas conversation games](/blog/halloween-christmas-conversation-games/) for the rest of the season. Happy Thanksgiving.

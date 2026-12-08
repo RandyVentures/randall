@@ -1,39 +1,74 @@
 ---
-import { appStoreRating } from '../../lib/appStoreRating';
 import { Image } from 'astro:assets';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import icon from '../../assets/apps/while-were-here.png';
+import shot from '../../assets/while-were-here/christmas-conversation-game.png';
+import {
+  APP_NAME,
+  APP_SCHEMA_ID,
+  APP_STORE_ID,
+  APP_STORE_URL,
+  LANDING_OG_PATH,
+  campaignUrl,
+  guidePath,
+  guides,
+} from '../../data/whileWereHere';
+import { PERSON_ID, absoluteUrl, breadcrumbSchema, faqSchema } from '../../lib/seo';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const withBase = (path: string) => `${base}${path}`;
-const appStoreUrl = 'https://apps.apple.com/us/app/while-were-here/id6810424599';
+const pageUrl = absoluteUrl('/while-were-here/');
+const tryFreeUrl = campaignUrl('while-were-here');
 
-// Marked up as an app so search engines can show the price, platform and
-// category alongside the result instead of guessing from the prose.
-const aggregateRating = await appStoreRating('6810424599');
-const jsonLd = {
-  '@context': 'https://schema.org',
+// The App Store listing has no ratings yet, so this graph carries no aggregateRating.
+// Price and platform come from the offers instead.
+const appLd = {
   '@type': 'SoftwareApplication',
-  name: "While We're Here",
+  '@id': APP_SCHEMA_ID,
+  name: APP_NAME,
   applicationCategory: 'LifestyleApplication',
   operatingSystem: 'iOS',
-  url: appStoreUrl,
+  genre: 'Conversation card game',
+  url: pageUrl,
+  installUrl: APP_STORE_URL,
+  sameAs: [APP_STORE_URL],
   description:
-    "An offline conversation card game for iOS: 100 questions across four decks, optional follow-ups, and your own custom cards. 25 cards free, then one lifetime unlock.",
-  author: { '@type': 'Person', name: 'Randall Torres' },
+    "Christian conversation cards for iPhone and iPad: 100 original questions across four decks, optional follow-ups revealed on tap, and your own custom cards. 25 cards free, then one $9.99 purchase. No subscription, ads, or account.",
+  image: [new URL(icon.src, Astro.site).href, absoluteUrl(LANDING_OG_PATH)],
+  screenshot: {
+    '@type': 'ImageObject',
+    url: new URL(shot.src, Astro.site).href,
+    caption:
+      "While We're Here on iPhone in the Christmas appearance theme. Themes change the look, not the questions. An optional follow-up stays hidden until someone taps.",
+  },
+  isAccessibleForFree: true,
+  author: { '@id': PERSON_ID },
   offers: [
-    { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: '25 cards free' },
-    { '@type': 'Offer', price: '9.99', priceCurrency: 'USD', description: 'Lifetime unlock, one-time purchase' },
+    {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+      description: '25 of 100 cards free, plus 3 custom cards',
+      url: APP_STORE_URL,
+      availability: 'https://schema.org/InStock',
+    },
+    {
+      '@type': 'Offer',
+      price: '9.99',
+      priceCurrency: 'USD',
+      description: 'One-time U.S. purchase that unlocks everything. No subscription.',
+      url: APP_STORE_URL,
+      availability: 'https://schema.org/InStock',
+    },
   ],
-  ...(aggregateRating && { aggregateRating }),
 };
 
 const faqs = [
   {
     q: "Is this the Not Just Sundays app?",
-    a: "No. Not Just Sundays is a physical card deck made by someone else, and While We're Here is not affiliated with it, licensed by it, or a digital copy of it. It was the thing that convinced me a conversation deck was worth building for the phone — the questions here are my own.",
+    a: "No. Not Just Sundays is a physical card deck made by someone else, and While We're Here is not affiliated with it, licensed by it, endorsed by it, or a digital copy of it. It was the thing that convinced me a conversation deck was worth building for the phone. The questions here are my own. There is an honest comparison on this site if the deck is what you were looking for.",
   },
   {
     q: 'Do I need an account?',
@@ -48,34 +83,49 @@ const faqs = [
     a: 'No. The full library is one payment, once, including cards added in future updates.',
   },
 ];
+
+const schema = [
+  appLd,
+  faqSchema(faqs),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: "While We're Here", path: '/while-were-here/' },
+  ]),
+];
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <BaseHead
-      title="While We're Here: Conversation Card App for Family Dinners"
-      description="Conversation starter cards for iPhone: 100 questions for family dinners, couples, road trips and faith small groups, with optional follow-ups and your own cards. 25 free, no ads."
-      image={icon}
+      title="While We're Here: Christian Conversation Cards for Family Dinners"
+      description="Christian conversation cards for iPhone and iPad: 100 questions for family dinners, couples, and church small groups. Optional follow-ups, 25 free, no ads or subscription."
+      ogImage={withBase(LANDING_OG_PATH)}
+      imageAlt="While We're Here: Christian conversation cards for family dinners"
+      schema={schema}
     />
-    <meta name="apple-itunes-app" content="app-id=6810424599" />
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+    <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />
   </head>
   <body>
     <Header />
     <main id="main">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="current" aria-current="page">While We&rsquo;re Here</span>
+      </nav>
       <section class="app-hero tile">
-        <Image class="app-hero-icon" width={132} height={132} src={icon} alt="While We're Here app icon" />
+        <Image class="app-hero-icon" width={132} height={132} src={icon} alt="While We're Here: Faith Cards app icon" />
         <div class="app-hero-text">
-          <p class="tile-kicker">iPhone &amp; iPad · Free to start</p>
-          <h1>While We&rsquo;re Here</h1>
+          <p class="tile-kicker">While We&rsquo;re Here · iPhone &amp; iPad · Free to start</p>
+          <h1>Christian conversation cards for family dinners</h1>
           <p class="lead">
-            More than small talk. More than Sunday. A conversation card game you already
-            have in your pocket &mdash; for dinner tables, long drives, and small groups
-            that want to talk about something real.
+            An offline card game for couples, friends, and church small groups.
+            More than small talk. More than Sunday. One hundred original questions,
+            already in your pocket.
           </p>
           <div class="hero-actions">
-            <a class="button" href={appStoreUrl} target="_blank" rel="noopener">Get it on the App Store</a>
+            <a class="button" href={tryFreeUrl} target="_blank" rel="noopener">Try 25 cards free</a>
             <a class="button secondary" href={withBase('/blog/while-were-here-conversation-card-app/')}>
               Why I built it
             </a>
@@ -119,6 +169,20 @@ const faqs = [
         </div>
       </section>
 
+      <section class="section-spaced" aria-labelledby="try-questions">
+        <div class="section-head">
+          <p class="section-title" id="try-questions">Questions to try</p>
+        </div>
+        <div class="story-grid">
+          {guides.map((guide) => (
+            <article class="story-card">
+              <h2><a href={withBase(guidePath(guide.slug))}>{guide.linkTitle}</a></h2>
+              <p>{guide.summary}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section class="section-spaced" aria-label="Pricing">
         <div class="section-head">
           <p class="section-title">Pricing</p>
@@ -144,7 +208,19 @@ const faqs = [
         {faqs.map((faq) => (
           <div class="tile faq-item">
             <h2>{faq.q}</h2>
-            <p>{faq.a}</p>
+            <p>
+              {faq.q.startsWith('Is this') ? (
+                <>
+                  No. Not Just Sundays is a physical card deck made by someone else, and While We&rsquo;re Here is
+                  not affiliated with it, licensed by it, endorsed by it, or a digital copy of it. It was the thing
+                  that convinced me a conversation deck was worth building for the phone. The questions here are my
+                  own. There is an <a href={withBase('/while-were-here/app-like-not-just-sundays/')}>honest comparison</a> on
+                  this site if the deck is what you were looking for.
+                </>
+              ) : (
+                faq.a
+              )}
+            </p>
           </div>
         ))}
       </section>
@@ -195,5 +271,9 @@ const faqs = [
 
   .app-links {
     color: var(--ink-muted);
+  }
+
+  .crumbs {
+    margin-bottom: 1rem;
   }
 </style>
