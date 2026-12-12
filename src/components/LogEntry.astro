@@ -3,18 +3,20 @@ import { toneFor } from '../data/tags';
 import { tagUrl } from '../data/topics';
 import { type Post, formatEntry, postUrl, readingTime, titleTransition, withBase } from '../lib/posts';
 import FormattedDate from './FormattedDate.astro';
+import FieldSketch from './FieldSketch.astro';
 import PostCover from './PostCover.astro';
 
 interface Props {
 	post: Post;
+	compact?: boolean;
 	n: number;
 	headingLevel?: 'h2' | 'h3';
 }
 
-const { post, n, headingLevel: Heading = 'h3' } = Astro.props;
+const { post, n, compact = false, headingLevel: Heading = 'h3' } = Astro.props;
 ---
 
-<article class="entry">
+<article class:list={['entry', {compact}]}>
 	<div>
 		<div class="entry-meta">
 			<span class="entry-no">{formatEntry(n)}</span>
@@ -25,11 +27,12 @@ const { post, n, headingLevel: Heading = 'h3' } = Astro.props;
 			<a href={postUrl(post.id)}>{post.data.title}</a>
 		</Heading>
 		{post.data.description && <p class="entry-desc">{post.data.description}</p>}
-		<div class="chip-row">
+		{!compact && <div class="chip-row">
 			{post.data.tags.map((tag) => (
 				<a class="chip" data-tone={toneFor(tag)} data-tag={tag} href={withBase(tagUrl(tag))}>{tag}</a>
 			))}
-		</div>
+		</div>}
 	</div>
-	<PostCover post={post} n={n} width={320} sizes="150px" />
+	<div class="thumbnail"><FieldSketch id={post.id}><PostCover post={post} n={n} width={320} sizes="150px" /></FieldSketch></div>
+	{compact && <span class="forward" aria-hidden="true">→</span>}
 </article>

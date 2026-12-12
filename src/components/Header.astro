@@ -11,14 +11,14 @@ const withBase = (path: string) => `${base}${path}`;
 <header class="masthead" id="masthead">
 	<div class="masthead-bar">
 		<a class="brand" href={withBase('/')} aria-label={`${SITE_TITLE} — home`}>
-			<span class="brand-mark" aria-hidden="true">R</span>
-			<span class="brand-text">
-				<span class="brand-name">{SITE_TITLE}</span>
-				<span class="brand-sub">Field notes · South Texas</span>
-			</span>
+			<svg width="42" height="36" viewBox="0 0 42 36" aria-hidden="true">
+				<path fill="var(--accent)" d="M6 21a15 15 0 0 1 30 0Z"/>
+				<path stroke="currentColor" stroke-width="2" d="M0 23h42M5 27h32M11 31h20"/>
+			</svg>
+			<span class="brand-name">Randall Torres</span>
 		</a>
 		<nav class="nav" id="site-nav" aria-label="Primary">
-			<HeaderLink href="/blog/">The log</HeaderLink>
+			<HeaderLink href="/blog/">Writing</HeaderLink>
 			<HeaderLink href="/apps/">Apps</HeaderLink>
 			<HeaderLink href="/webapps/">Web apps</HeaderLink>
 			<HeaderLink href="/#playbooks">Playbooks</HeaderLink>

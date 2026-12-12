@@ -1,0 +1,19 @@
+---
+const sketches: Record<string,string> = {
+	'blogmas-day-07-a-thoughtful-gift-that-is-not-a-package': 'left top',
+	'blogmas-day-06-a-small-app-habit-to-retire-before-january': 'right top',
+	'blogmas-day-05-a-five-minute-christmas-light-walk': 'left bottom',
+	'blogmas-day-04-save-one-handwritten-recipe': 'right bottom',
+};
+const position = sketches[Astro.props.id];
+---
+{position ? <span aria-hidden="true" class="etching sketch" style={{backgroundPosition: position}}></span> : <slot />}
+<style>
+	.sketch {
+		display: block;
+		background: url('/december.webp') no-repeat;
+		background-size: 200%;
+		width: 100%;
+		aspect-ratio: 1;
+	}
+</style>

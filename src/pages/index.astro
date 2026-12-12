@@ -1,11 +1,13 @@
 ---
+import FieldIntro from '../components/FieldIntro.astro';
+import LogEntry from '../components/LogEntry.astro';
 import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import PostCard from '../components/PostCard.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-import { RECENTLY_SHIPPED, apps, liveApps } from '../data/apps';
+import { RECENTLY_SHIPPED, apps } from '../data/apps';
 import { playbooks } from '../data/playbooks';
 import { entryNumbers, getPosts, withBase } from '../lib/posts';
 
@@ -27,10 +29,6 @@ const popular = POPULAR_IDS.map((id) => posts.find((post) => post.id === id))
 	.filter((post): post is NonNullable<typeof post> => Boolean(post))
 	.filter((post) => post.id !== featured.id && !recent.some((r) => r.id === post.id))
 	.slice(0, 3);
-const writingSince = posts[posts.length - 1].data.pubDate.toLocaleDateString('en-US', {
-	month: 'short',
-	year: 'numeric',
-});
 const shipped = apps.find((app) => app.name === RECENTLY_SHIPPED.name);
 const games = apps.filter((app) => app.category === 'Games');
 
@@ -73,71 +71,13 @@ const threads = [
 	<body>
 		<Header />
 		<main id="main">
-			<section class="home-hero" aria-labelledby="hero-title">
-				<div>
-					<p class="eyebrow reveal">McAllen, Texas · Building in public</p>
-					<h1 id="hero-title" class="reveal" style="--i: 1">
-						Building technology, wealth, and a <em>meaningful</em> family life.
-					</h1>
-					<p class="lead reveal" style="--i: 2">
-						By day I’m a principal engineer in Architecture, supporting the AI and Payments teams.
-						Nights and weekends I ship apps, manage
-						rentals in South Texas, and build systems that help my family enjoy the journey while
-						creating more freedom for the future.
-					</p>
-					<div class="hero-actions reveal" style="--i: 3">
-						<a class="button" href={withBase('/blog/')}>Read the log <span class="arrow">→</span></a>
-						<a class="button ghost" href="#apps">See the apps</a>
-					</div>
-				</div>
-
-				<aside class="now-card reveal" style="--i: 4" aria-label="Right now">
-					<div class="now-head">
-						<span class="live-dot">Just shipped</span>
-						<span class="mono">App Store</span>
-					</div>
-					<a class="now-ship" href={shipped?.url ?? '#apps'} target={shipped?.url ? '_blank' : undefined} rel="noopener">
-						{shipped && <Image src={shipped.icon} width={128} height={128} alt="" loading="eager" />}
-						<span>
-							<strong>{RECENTLY_SHIPPED.name}</strong>
-							<span>{shipped?.tagline ?? RECENTLY_SHIPPED.note}</span>
-						</span>
-					</a>
-					<dl class="stats">
-						<div><dt>apps live</dt><dd>{liveApps.length}</dd></div>
-						<div><dt>log entries</dt><dd>{posts.length}</dd></div>
-						<div><dt>writing since</dt><dd style="font-size: 1.15rem; padding-top: 0.55rem">{writingSince}</dd></div>
-					</dl>
-				</aside>
-			</section>
-
-			<div class="ticker" aria-label="Apps shipped so far">
-				<div class="ticker-track">
-					{[0, 1].map((copy) => (
-						<ul aria-hidden={copy === 1 ? 'true' : undefined}>
-							{liveApps.map((app) => (
-								<li>
-									<Image src={app.icon} width={52} height={52} alt="" />
-									{app.name}
-								</li>
-							))}
-						</ul>
-					))}
-				</div>
-			</div>
-
-			<section class="section" aria-labelledby="latest-title">
-				<header class="section-header">
-					<div>
-						<p class="eyebrow">Latest entry</p>
-						<h2 id="latest-title">Fresh from the log</h2>
-					</div>
-					<a class="text-link" href={withBase('/blog/')}>All {posts.length} entries →</a>
+			<FieldIntro />
+			<section aria-labelledby="latest-title">
+				<header class="journal-bar">
+					<h2 id="latest-title">Latest entries</h2>
+					<a href="/blog/">View all entries →</a>
 				</header>
-				<PostCard post={featured} n={numbers.get(featured.id)!} variant="feature" headingLevel="h3" />
-				<div class="card-grid" style="margin-top: clamp(3rem, 6vw, 4.5rem)">
-					{recent.map((post) => <PostCard post={post} n={numbers.get(post.id)!} />)}
-				</div>
+				{[featured, ...recent].map(post => <LogEntry post={post} n={numbers.get(post.id)!} compact />)}
 			</section>
 
 			{popular.length > 0 && (
@@ -190,6 +130,10 @@ const threads = [
 						</a>
 					</div>
 				</header>
+				{shipped && <a class="release" href={shipped.url}>
+					<Image src={shipped.icon} width={72} height={72} alt="" />
+					Just shipped · {shipped.name} ↗
+				</a>}
 				<div class="shelf">
 					<div class="segmented" role="group" aria-label="Filter apps">
 						<button type="button" data-kind="all" aria-pressed="true">All<span class="count">{apps.length}</span></button>

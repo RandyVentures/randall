@@ -7,6 +7,7 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import HeroCarousel from '../components/HeroCarousel.astro';
 import PostCard from '../components/PostCard.astro';
+import FieldSketch from '../components/FieldSketch.astro';
 import PostCover from '../components/PostCover.astro';
 import { toneFor } from '../data/tags';
 import { tagUrl, topicUrl } from '../data/topics';
@@ -110,7 +111,7 @@ const showToc = toc.filter((h) => h.depth === 2).length >= 3;
 			<article id="article">
 				<header class="article-head">
 					<nav class="crumbs reveal" aria-label="Breadcrumb">
-						<a href={withBase('/blog/')}>The log</a>
+						<a href={withBase('/blog/')}>Writing</a>
 						<span class="sep" aria-hidden="true">/</span>
 						{topic && (
 							<>
@@ -152,9 +153,11 @@ const showToc = toc.filter((h) => h.depth === 2).length >= 3;
 						<HeroCarousel slides={heroGallery} label={title} />
 					</div>
 				) : heroImage && (
+					<FieldSketch id={post.id}>
 					<figure class="article-hero reveal" style="--i: 3; margin-inline: auto">
 						<PostCover post={post} n={n} width={1600} sizes="(max-width: 1100px) 100vw, 1040px" eager />
 					</figure>
+					</FieldSketch>
 				)}
 
 				<div class:list={['article-layout', { 'no-toc': !showToc }]}>
