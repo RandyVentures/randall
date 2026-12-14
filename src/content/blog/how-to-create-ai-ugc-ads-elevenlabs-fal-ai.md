@@ -105,4 +105,6 @@ For a first batch, make one clear demonstration and three openings. Review the c
 
 If you want to extend the same footage across platforms, my [one app demo, three feeds guide](/blog/one-app-demo-three-feeds/) covers that part of the process.
 
+Further reading: [Flowjam's guide to AI video ads](https://www.flowjam.com/blog/ai-video-ads) covers UGC-style and cinematic ads, and the steps from a brief to a clip you can run.
+
 *Technical details were checked against my local UGC Machine code and the linked vendor documentation on October 7, 2026. Prices and API options can change.*
