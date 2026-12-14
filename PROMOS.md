@@ -48,6 +48,12 @@ Set enabled to false to disable Bean Hunt promotions. Foreground eligible client
 
 The catalog and artwork are delivered over GitHub Pages. No per-person ad-view or click events are collected by Bean Hunt. The host receives ordinary connection information; the Bean Hunt privacy policy discloses that processing and optional shared App Store campaign tags.
 
+## Slediculous
+
+The Build 14 game reads `/promos/slediculous-v1.json`. It shows a dismissible link after a completed free run, at most once a day, after the first session. Premium disables automatic promotions. The app hides the card offline and accepts only the native catalog data and owned icon paths. It uses no rewarded timer or campaign parameter.
+
+Slediculous starts with no fixed entries. The site build adds eligible games and apps from the same verified inventory. Slediculous itself is excluded from its feed. Its launch copy appears automatically in Bean Hunt and Capy Plop only once Apple lists this developer's iOS game, the release date has arrived, and both public checks confirm 4+. Run `node --test scripts/sync-promo-catalogs.test.mjs` to exercise the launch and exclusion rules offline.
+
 ## Automatic additions
 
 The Pages workflow checks Randy Torres's U.S. App Store inventory daily and on normal site deploys. A released iOS app qualifies when both the lookup feed and its product page say 4+. The build appends each qualifying app to each catalog where it is missing, excludes each catalog's own app, and writes the normalized store icon under /promos/icons/. Generated copy uses the displayed app name and a neutral App Store invitation. Existing entries, catalog switches, and campaign tokens come from the checked-in catalogs.

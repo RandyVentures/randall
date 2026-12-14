@@ -7,9 +7,18 @@ const developerId = 1871953838;
 const catalogs = [
   { name: 'beanhunt', ownId: '6760348691' },
   { name: 'capyplop', ownId: '6826951884' },
+  { name: 'slediculous', ownId: '6846639132' },
 ];
 // Add an App Store ID here to opt a title out of automatic inclusion.
 const excludedIds = new Set([]);
+// Keep known lines translatable in Slediculous. These do not grant eligibility.
+const sledHeadlines = new Map([
+  ['6758901998', 'Make your next move colorful.'],
+  ['6758815658', 'One tap. A satisfying chain reaction.'],
+  ['6774044499', 'A tiny grid. A clever little challenge.'],
+  ['6758643692', 'A little wordplay for your day.'],
+  ['6810424599', 'A conversation worth staying for.'],
+]);
 const site = 'https://randyventures.com';
 const lookup = 'https://itunes.apple.com/lookup?id=1871953838&entity=software&country=us&limit=200';
 
@@ -54,11 +63,19 @@ function hasCurrentFourPlusRating(html) {
 }
 
 function catalogEntry(app, name, id, prefix) {
+  // Only called after the public Apple listing satisfies both ownership
+  // and age checks. The prerelease landing page never enables a promotion.
+  const sled = id === '6846639132';
+  const localHeadline = prefix === 'slediculous' ? sledHeadlines.get(id) : undefined;
   return {
     id,
     name,
-    headline: `Discover ${name} on the App Store.`,
-    beats: [`Meet ${name}.`, 'From Randy Ventures.', 'Take a look on the App Store.'],
+    headline: sled ? 'How far can a rubber duck fly?' : localHeadline ?? `Discover ${name} on the App Store.`,
+    beats: sled ? [
+      'Pull down and let go to launch your sled.',
+      'Fly through a sky ring to refill your boost.',
+      'Chase 150 stars across 50 mountain stages.',
+    ] : [`Meet ${name}.`, 'From Randy Ventures.', 'Take a look on the App Store.'],
     category: (app.primaryGenreName || 'Apps').slice(0, 40),
     minimumAge: 4,
     artwork: `${site}/promos/icons/${id}.png`,
