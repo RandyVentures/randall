@@ -1,0 +1,84 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import icon from '../../assets/apps/slediculous.png';
+import { Image } from 'astro:assets';
+import jump from '../../assets/slediculous/jump.png';
+import cup from '../../assets/slediculous/cup.png';
+import bridge from '../../assets/slediculous/bridge.png';
+import map from '../../assets/slediculous/map.png';
+const title = 'Slediculous | Downhill sled racing for iPhone and iPad';
+const description = 'Stretch the sling, launch your sled and chase 150 stars across 50 stages. Explore Slediculous, a free downhill racing game for iPhone and iPad.';
+const schema = { '@context':'https://schema.org', '@type':'VideoGame', name:'Slediculous',
+  url:new URL('/slediculous/',Astro.site).href, description, gamePlatform:['iPhone','iPad'],
+  genre:['Racing','Arcade'], image:new URL(icon.src,Astro.site).href };
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={title} description={description} image={icon} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <Header />
+    <main id="main">
+      <section class="hero">
+        <div>
+          <Image src={icon} width={92} height={92} alt="" class="mark" loading="eager" />
+          <p class="soon">Coming soon · iPhone &amp; iPad</p>
+          <h1>Slediculous</h1>
+          <p class="hook">How far can a rubber duck fly?</p>
+          <p>Pull down to stretch the sling. Let go to launch. Steer through the trees, hit the ramp and catch a sky ring to refill your boost.</p>
+          <a href="#adventure" class="cta">See the mountain ↓</a>
+        </div>
+        <Image src={jump} width={570} alt="A duck sled launching above a blue ice canyon beside a glowing sky ring" loading="eager" class="phone" />
+      </section>
+      <section class="adventure" id="adventure">
+        <Image src={map} width={490} alt="Mountain Adventure map showing the trail to Lantern Run" />
+        <div>
+          <p class="eyebrow">Mountain Adventure</p>
+          <h2>50 stages. 150 stars.</h2>
+          <p>Follow the trail through six regions. Each stage has three stars up for grabs. Come back for a cleaner line, a longer chain or the tunnel gem you missed.</p>
+          <p>Beat the clock in each region’s final challenge to earn its cup. Collect all 150 stars to wear the Summit Royal crown.</p>
+        </div>
+      </section>
+      <section class="gallery">
+        <figure><Image src={cup} width={760} alt="Flying through a gold ring above snow-covered trees at sunset" /><figcaption>Chase the clock in Avalanche.</figcaption></figure>
+        <figure><Image src={bridge} width={760} alt="A sled approaching a line of coins on a bridge in Sugar Summit" /><figcaption>Take on Breakaway Bridge in Sugar Summit.</figcaption></figure>
+      </section>
+      <section class="details">
+        <h2>One more run?</h2>
+        <p>Race your ghost in a free run. Spend the credits you earn on gear and power-ups. Try Polar Magnet for a wider reach or Ice Shield for a little bumper insurance.</p>
+        <p>Free to download with optional credit packs and a one-time Premium purchase that hides automatic promotions for my other apps.</p>
+        <p class="resources"><a href="/slediculous/">Slediculous</a> · <a href="/slediculous/support/">Support</a> · <a href="/slediculous/privacy/">Privacy</a> · <a href="/slediculous/terms/">Terms</a></p>
+      </section>
+    </main>
+    <Footer />
+  </body>
+</html>
+<style>
+  .hero, .adventure, .gallery {display:grid;align-items:center;gap:clamp(1.4rem,5vw,5rem)}
+  .hero {grid-template-columns:minmax(0,1fr) 32%;color:white;background:radial-gradient(ellipse at top right,#2878bc,transparent 64%),linear-gradient(135deg,#0c1439,#193775);border-radius:2rem;padding:clamp(1.4rem,5vw,4.5rem);overflow:hidden}
+  .hero h1 {font-size:clamp(2rem,6vw,5rem);letter-spacing:-.055em;line-height:1.05;color:white;margin:.3em 0}
+  .hero p {color:#edf8ff;max-width:38ch}
+  .hero .soon {color:#96efff;font-weight:750;font-size:.85rem;letter-spacing:.075em;text-transform:uppercase}
+  .hero .hook {font-weight:750;font-size:clamp(1.15rem,2.1vw,1.65rem);line-height:1.2}
+  .mark {border-radius:22%}
+  .cta {display:inline-block;margin-top:.7rem;padding:.8rem 1.1rem;border-radius:2rem;background:#ffd444;color:#0e1938;text-decoration:none;font-weight:800}
+  .phone,.adventure img,.gallery img {width:100%;height:auto;border-radius:1.5rem;box-shadow:0 18px 45px #091a4238}
+  .phone {transform:rotate(5deg)}
+  .adventure {grid-template-columns:31% minmax(0,1fr);padding:clamp(2rem,6vw,5rem) 6%}
+  .adventure h2,.details h2 {font-size:clamp(1.85rem,3.4vw,3.2rem);line-height:1.08;letter-spacing:-.04em}
+  .gallery {grid-template-columns:1fr 1fr;align-items:start;gap:1.5rem}
+  figure {margin:0}
+  figcaption {margin-top:1rem}
+  .details {margin:3rem auto;max-width:65ch}
+  .resources {margin-top:2rem}
+  @media(max-width:680px) {
+    .hero,.gallery,.adventure {grid-template-columns:1fr}
+    .hero h1 {font-size:clamp(1.9rem,9vw,3.5rem)}
+    .phone,.adventure img {width:min(74%,260px);justify-self:center}
+    .adventure img {order:2}
+  }
+</style>

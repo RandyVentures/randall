@@ -1,3 +1,4 @@
+import slediculous from '../assets/apps/slediculous.png';
 import type { ImageMetadata } from 'astro';
 import beanHunt from '../assets/apps/bean-hunt.jpg';
 import beigeBox from '../assets/apps/beige-box.png';
@@ -32,6 +33,14 @@ export interface AppEntry {
 }
 
 export const apps: AppEntry[] = [
+	{
+		name: 'Slediculous',
+		tagline: 'Launch a sled, chase sky rings and race for six mountain cups',
+		category: 'Games',
+		status: 'coming-soon',
+		page: '/slediculous/',
+		icon: slediculous,
+	},
 	{
 		name: 'Beige Box',
 		tagline: 'Six tiny retro computers with games, a web browser, and working BASIC',
@@ -214,6 +223,14 @@ export interface ProductSite {
 
 /** Product destinations linked from /apps, including dedicated pages on this site. */
 export const productSites: ProductSite[] = [
+	{
+		name: 'Slediculous',
+		appName: 'Slediculous',
+		description: 'Pull back the sling and race downhill on iPhone and iPad. Ride 50 stages, hunt for hidden gems and chase all 150 stars.',
+		status: 'coming-soon',
+		site: 'https://randyventures.com/slediculous/',
+		siteLabel: 'Explore Slediculous',
+	},
 	{
 		name: 'Beige Box',
 		appName: 'Beige Box',
