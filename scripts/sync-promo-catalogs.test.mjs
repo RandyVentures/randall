@@ -18,13 +18,13 @@ function row(trackId, attributes = {}) {
   };
 }
 
-async function generate(t, { sled = {}, pageRating = '4+', listed = true } = {}) {
+async function generate(t, { sled = {}, pageRating = '4+', listed = true, sledCatalogEnabled = true } = {}) {
   const root = await mkdtemp(join(tmpdir(), 'sled-promo-test-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(join(root, 'promos'));
   const file = name => join(root, 'promos', name + '-v1.json');
   for (const name of Object.keys(ids)) {
-    await writeFile(file(name), JSON.stringify({ schemaVersion: 1, enabled: true, apps: [] }));
+    await writeFile(file(name), JSON.stringify({ schemaVersion: 1, enabled: name !== 'slediculous' || sledCatalogEnabled, apps: [] }));
   }
   const logo = await sharp({ create: { width: 8, height: 8, channels: 3, background: 'yellow' } }).png().toBuffer();
   const results = [row(ids.beanhunt), row(ids.capyplop)];
@@ -72,3 +72,10 @@ for (const [reason, options] of [
     assert.ok(!Object.values(data).flat().some(a => a.id === String(ids.slediculous)));
   });
 }
+
+test('retired Slediculous feed stays empty while active catalogs keep syncing', async t => {
+  const data = await generate(t, { listed: false, sledCatalogEnabled: false });
+  assert.deepEqual(data.slediculous, []);
+  assert.deepEqual(data.beanhunt.map(a => a.id), [String(ids.capyplop)]);
+  assert.deepEqual(data.capyplop.map(a => a.id), [String(ids.beanhunt)]);
+});

@@ -107,7 +107,8 @@ export async function syncPromoCatalogs(dist, fetchBytes = download) {
     if (!/^\d{9,12}$/.test(id) || excludedIds.has(id) || !name ||
         name.length > 80 || /[<>\p{Cc}]/u.test(name)) continue;
 
-    const targets = sources.filter(source => source.ownId !== id && !source.data.apps.some(entry => entry.id === id));
+    const targets = sources.filter(source =>
+      source.data.enabled !== false && source.ownId !== id && !source.data.apps.some(entry => entry.id === id));
     if (!targets.length) continue;
     const page = await fetchBytes(storeURL(app.trackViewUrl, id), 12_000_000);
     if (!hasCurrentFourPlusRating(page.toString('utf8'))) {
