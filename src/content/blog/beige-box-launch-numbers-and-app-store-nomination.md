@@ -31,7 +31,7 @@ takeaways:
   - 'I nominated Beige Box 1.2 for App Store featuring. It adds a Print Shop to Studio 86 and is waiting for App Review.'
 faqs:
   - q: 'What is Beige Box?'
-    a: 'Beige Box is an iPhone and iPad app with six original, pretend retro computers. You can browse the real web, write BASIC, draw in Paint, save notes to Files and play small games like Breakwater and Pairs. It is free to download, with a one-time $4.99 Lifetime unlock that includes Family Sharing.'
+    a: 'Beige Box is an iPhone and iPad app with six original, pretend retro computers. You can browse the real web, write BASIC, draw in Paint, save notes to Files and play small games like Breakwater and Pairs. It is free to download, with a one-time $3.99 Lifetime unlock that includes Family Sharing.'
   - q: 'How many downloads did Beige Box get in its first 10 days?'
     a: 'From November 26 to December 4, 2026, App Store Connect reported 78 first-time downloads, 11 redownloads and 5 Lifetime unlocks, worth $21.18 in proceeds.'
   - q: 'How do you nominate an app for App Store featuring?'
@@ -63,7 +63,7 @@ Some things stood out:
 
 - **Search did almost all of it.** 76 of the 78 downloads came from App Store search. People are typing things like "retro computer" and finding it.
 - **It's more global than I expected.** The US led with 18 downloads, then Brazil with 14, Japan and Romania with 5 each. Downloads came from 31 countries. Shipping in 25 localizations from day one is paying off.
-- **About 1 in 16 downloads turns into a sale.** That's 5 unlocks from 78 downloads. The app is free to download, and the computers unlock with a single $4.99 purchase. Small numbers, but it's real money from strangers for something I made.
+- **About 1 in 16 downloads turns into a sale.** That's 5 unlocks from 78 downloads. The app is free to download, and the computers unlock with a single $3.99 purchase. Small numbers, but it's real money from strangers for something I made.
 
 ## What YouTube Shorts did
 

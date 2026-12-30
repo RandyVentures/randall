@@ -3,7 +3,7 @@ import Layout from '../../layouts/BeigeBox.astro';
 import { media, store } from '../../data/beigebox/product';
 const facts = [
   ['Developer', 'Randy Torres'],
-  ['Price (US)', 'Free download. Beige Box Lifetime is $4.99 once and unlocks the computers. Family Sharing included.'],
+  ['Price (US)', 'Free download. Beige Box Lifetime is $3.99 once and unlocks the computers. Family Sharing included.'],
   ['Platforms', 'iPhone and iPad, including iPhone Duo tabletop mode. Requires iOS 26 or iPadOS 26 or later.'],
   ['App Store size', '11.5 MB'],
   ['Category and rating', 'Entertainment · 16+ for unrestricted web access'],
@@ -17,8 +17,8 @@ const facts = [
   <div class="wrap body">
     <aside><nav aria-label="Press kit sections"><a href="#descriptions">Descriptions</a><a href="#facts">Fact sheet</a><a href="#downloads">Downloads</a><a href="#founder">Founder’s note</a></nav></aside>
     <div>
-      <section id="descriptions"><h2>Descriptions</h2><h3>One paragraph</h3><p>Beige Box: Tiny Retro Computer is a collection of six original, imaginary computers by Randy Torres for iPhone and iPad. Sit down at a glowing BASIC prompt, a teal family desktop or a school laptop with your name on a strip of tape. Each machine has its own case, keyboard, sounds and desktop. You can browse the real web, write notes, save drawings in Files and sneak in a game of Breakwater. Beige Box is free to download, with a one-time $4.99 purchase to unlock the shelf and future machines.</p>
-      <h3>Three sentences</h3><p>Beige Box puts six tiny, working retro computers on an iPhone or iPad. Type a BASIC program on Homeroom 82, paint a postcard on Candy or find the game tucked inside Last Bell’s Homework folder. The download is free, and Beige Box Lifetime unlocks every computer for $4.99 once, with Family Sharing.</p></section>
+      <section id="descriptions"><h2>Descriptions</h2><h3>One paragraph</h3><p>Beige Box: Tiny Retro Computer is a collection of six original, imaginary computers by Randy Torres for iPhone and iPad. Sit down at a glowing BASIC prompt, a teal family desktop or a school laptop with your name on a strip of tape. Each machine has its own case, keyboard, sounds and desktop. You can browse the real web, write notes, save drawings in Files and sneak in a game of Breakwater. Beige Box is free to download, with a one-time $3.99 purchase to unlock the shelf and future machines.</p>
+      <h3>Three sentences</h3><p>Beige Box puts six tiny, working retro computers on an iPhone or iPad. Type a BASIC program on Homeroom 82, paint a postcard on Candy or find the game tucked inside Last Bell’s Homework folder. The download is free, and Beige Box Lifetime unlocks every computer for $3.99 once, with Family Sharing.</p></section>
       <section id="facts"><h2>Fact sheet</h2><dl>{facts.map(([label,value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl><p class="source">US storefront checked December 1, 2026. <a href={store}>View the App Store listing</a></p></section>
       <section id="downloads"><h2>Press downloads</h2><ul>
         <li><a download href={media+'icon.png'}>Download the app icon</a><span>PNG · 1024 × 1024</span></li>
