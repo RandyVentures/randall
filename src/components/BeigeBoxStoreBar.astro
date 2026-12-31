@@ -1,0 +1,124 @@
+---
+import { media, storeSticky } from '../data/beigebox/product';
+---
+<aside id="beigebox-store-bar" class="store-bar" hidden aria-label="Download Beige Box">
+  <button type="button" class="store-bar-close" aria-label="Dismiss App Store download bar">
+    <span aria-hidden="true">&times;</span>
+  </button>
+  <a class="store-bar-link" href={storeSticky} aria-label="Download Beige Box: Tiny Retro Computer on the App Store">
+    <img class="store-bar-icon" src={media + 'icon-small.webp'} alt="" width="40" height="40" />
+    <span class="store-bar-copy">
+      <span class="store-bar-name">Beige Box</span>
+      <span class="store-bar-free">Free on the App Store</span>
+    </span>
+    <img class="store-bar-badge" src={media + 'app-store.svg'} alt="Download on the App Store" width="120" height="40" />
+  </a>
+</aside>
+<script is:inline>
+  (function () {
+    var bar = document.getElementById('beigebox-store-bar');
+    if (!bar) return;
+    var ua = navigator.userAgent || '';
+    var applePhone = /iPhone|iPad|iPod/i.test(ua);
+    var iPadOs = /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+    if (!applePhone && !iPadOs) return;
+    var key = 'beigebox-store-bar-dismissed';
+    var week = 7 * 24 * 60 * 60 * 1000;
+    try {
+      var dismissedAt = Number(localStorage.getItem(key));
+      if (dismissedAt && Date.now() - dismissedAt < week) return;
+    } catch (e) {}
+    bar.hidden = false;
+    document.body.classList.add('store-bar-visible');
+    var close = bar.querySelector('.store-bar-close');
+    if (!close) return;
+    close.addEventListener('click', function () {
+      bar.hidden = true;
+      document.body.classList.remove('store-bar-visible');
+      try { localStorage.setItem(key, String(Date.now())); } catch (e) {}
+    });
+  })();
+</script>
+<style is:global>
+  .store-bar[hidden] { display: none !important; }
+  .store-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 56px;
+    max-height: 72px;
+    padding: .4rem .55rem calc(.4rem + env(safe-area-inset-bottom, 0px));
+    background: #e8e2d2;
+    border-top: 1px solid var(--rule);
+    box-shadow: 0 -8px 18px #392e2214;
+  }
+  .store-bar-close {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 1.45rem/1 Georgia, serif;
+    cursor: pointer;
+  }
+  .store-bar-close:focus-visible,
+  .store-bar-link:focus-visible {
+    outline: 3px solid #a64724;
+    outline-offset: 2px;
+  }
+  .store-bar-link {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    min-width: 0;
+    flex: 1;
+    color: inherit;
+    text-decoration: none;
+  }
+  .store-bar-icon {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+  }
+  .store-bar-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    gap: .08rem;
+  }
+  .store-bar-name {
+    font: 600 .78rem/1.2 Georgia, serif;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .store-bar-free {
+    font-size: .72rem;
+    line-height: 1.2;
+    color: var(--muted);
+  }
+  .store-bar-badge,
+  .store-bar-badge img {
+    display: block;
+    flex: none;
+    width: 120px;
+    height: 40px;
+  }
+  body.store-bar-visible {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+  @media (max-width: 360px) {
+    .store-bar-badge { width: 108px; height: 36px; }
+    .store-bar-name { font-size: .72rem; }
+  }
+</style>

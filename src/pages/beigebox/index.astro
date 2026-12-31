@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/BeigeBox.astro';
+import BeigeBoxStoreBar from '../../components/BeigeBoxStoreBar.astro';
 import { machines, media, store } from '../../data/beigebox/product';
 ---
 <Layout title="Beige Box: Tiny Retro Computer" description="Six original pocket computers for iPhone and iPad, from a glowing BASIC prompt to a school laptop. Download free and unlock the shelf for $4.99 once.">
@@ -27,6 +28,7 @@ import { machines, media, store } from '../../data/beigebox/product';
   syncPlayback();
   motion.addEventListener('change', syncPlayback);
 </script>
+<BeigeBoxStoreBar />
 </Layout>
 <style>
 .hero{background:#e8e2d2;border-block:1px solid var(--rule)}.spread{display:grid;grid-template-columns: .85fr 1.15fr;align-items:center;gap:clamp(2rem,5vw,5rem);padding-block:clamp(2.5rem,6vw,5rem)}.lead{font:clamp(1.4rem,2.5vw,2.3rem)/1.18 Georgia,serif;max-width:19ch;margin:1.25rem 0 1.8rem}.price{font-size:.9rem;color:var(--muted);margin:.55rem 0 0}.badge,.badge img{display:block;width:150px}.spread video,.gallery img{width:100%;height:auto;display:block;background:#594a3c}.spread video{aspect-ratio:2853/2007;object-fit:contain;box-shadow:0 12px 24px #392e221a}.strip{background:var(--green);color:white;padding:1rem 0;font-size:1rem;line-height:1.6}
