@@ -1,6 +1,6 @@
 ---
 interface Props {
-  page: 'support' | 'privacy'
+  page: 'game' | 'support' | 'privacy'
   title: string
   description: string
 }
@@ -19,7 +19,7 @@ const links = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0a1417" />
     <meta name="description" content={description} />
-    <title>{title} · Last Train Out</title>
+    <title>{page === 'game' ? 'Last Train Out · Zombie Survival on iPhone, iPad and Mac' : title + ' · Last Train Out'}</title>
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <style is:inline>
       * { box-sizing: border-box }
@@ -78,7 +78,7 @@ const links = [
   </head>
   <body>
     <nav aria-label="Last Train Out">
-      <strong class="wordmark">Last Train Out</strong>
+      <a class="wordmark" href="/last-train-out/">Last Train Out</a>
       <span class="links">
         {links.map(({ slug, label }) => (
           <a href={`/last-train-out/${slug}/`} aria-current={page === slug ? 'page' : undefined}>{label}</a>
