@@ -1,4 +1,7 @@
 export const store = 'https://apps.apple.com/us/app/beige-box-tiny-retro-computer/id6829763311';
+/** Public App Store campaign token documented in PROMOS.md. */
+export const campaignProviderToken = '128485870';
+export const storeSticky = `${store}?pt=${campaignProviderToken}&ct=site-sticky&mt=8`;
 export const media = '/beigebox/media/';
 export const machines = [
   { name: 'Homeroom 82', image: 'homeroom', alt: 'Amber BASIC prompt above a keyboard with orange keys', line: 'Give the glowing cursor a line of BASIC and let it print something back.' },
