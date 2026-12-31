@@ -21,6 +21,12 @@ const links = [
     <meta name="description" content={description} />
     <title>{page === 'game' ? 'Last Train Out · Zombie Survival on iPhone, iPad and Mac' : title + ' · Last Train Out'}</title>
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {page === 'game' && <>
+      <meta property="og:title" content="Last Train Out" />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={new URL('/last-train-out/scout.jpg', Astro.site)} />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>}
     <style is:inline>
       * { box-sizing: border-box }
       html {
@@ -45,6 +51,7 @@ const links = [
       h2 { margin: 0 0 .45rem; line-height: 1.22; font-size: 1.35rem; letter-spacing: -.022em }
       p, li { color: #d1dedf; margin: .56rem 0 }
       strong { color: #fff }
+      .cover { display: block; width: 100%; height: auto; margin: 0 0 24px; border-radius: 12px }
       header p { font-size: 1.12rem }
       .route {
         border-top: 4px solid #309fe0;
@@ -87,6 +94,7 @@ const links = [
     </nav>
     <main>
       <header>
+        {page === 'game' && <img class="cover" src="/last-train-out/scout.jpg" width="1440" height="617" alt="Scout watches a train approach a rain-soaked Chicago platform." />}
         <h1>{title}</h1>
         <p>{description}</p>
         <div class="route" aria-hidden="true">
