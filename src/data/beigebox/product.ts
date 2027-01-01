@@ -1,3 +1,4 @@
+export const lifetimePriceUS = '$3.99';
 export const store = 'https://apps.apple.com/us/app/beige-box-tiny-retro-computer/id6829763311';
 /** Public App Store campaign token documented in PROMOS.md. */
 export const campaignProviderToken = '128485870';
