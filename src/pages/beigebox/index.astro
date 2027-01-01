@@ -1,12 +1,12 @@
 ---
 import Layout from '../../layouts/BeigeBox.astro';
 import BeigeBoxStoreBar from '../../components/BeigeBoxStoreBar.astro';
-import { machines, media, store } from '../../data/beigebox/product';
+import { machines, media, store, campaignProviderToken } from '../../data/beigebox/product';
 ---
 <Layout title="Beige Box: Tiny Retro Computer" description="Six original pocket computers for iPhone and iPad, from a glowing BASIC prompt to a school laptop. Download free and unlock the shelf for $4.99 once.">
   <section class="hero"><div class="wrap spread"><div>
     <h1>Beige Box</h1><p class="lead">Six tiny retro computers. Pay once, keep it forever.</p>
-    <a class="badge" href={store}><img src={media+'app-store.svg'} alt="Download on the App Store" width="150" height="50" /></a>
+    <a class="badge" href={`${store}?pt=${campaignProviderToken}&ct=site-hero&mt=8`}><img src={media+'app-store.svg'} alt="Download on the App Store" width="150" height="50" /></a>
     <p class="price">Free download · $4.99 lifetime unlock</p>
   </div><video id="boots" muted playsinline loop controls preload="none" poster={media+'boot-poster.webp'} width="864" height="608" aria-label="Boot sequence from each of the six Beige Box computers"><source src={media+'boot-loop.mp4'} type="video/mp4" /></video></div></section>
   <div class="strip"><div class="wrap"> $4.99 once, Family Sharing, no ads, no account, no tracking </div></div>
@@ -29,6 +29,36 @@ import { machines, media, store } from '../../data/beigebox/product';
   motion.addEventListener('change', syncPlayback);
 </script>
 <BeigeBoxStoreBar />
+<script is:inline>
+  (() => {
+    if (location.origin !== 'https://randyventures.com') return;
+    const params = new URLSearchParams(location.search);
+    const source = (params.get('utm_source') || '').toLowerCase();
+    const medium = (params.get('utm_medium') || '').toLowerCase();
+    const tagged = /^(meta|facebook|instagram|fb|ig)$/.test(source);
+    const paid = tagged && /^(paid|paid[-_ ]?social|cpc|ppc)$/.test(medium);
+    const referral = /^https?:\/\/(?:[\w-]+\.)*(?:facebook|instagram)\.com\//i.test(document.referrer);
+    const meta = tagged || params.has('fbclid') || referral;
+    const bucket = paid ? 'meta_paid' : meta ? 'meta' : 'other';
+
+    // Send only fixed categories. Keep the direct store links usable even if analytics fails.
+    function count(event) {
+      fetch('https://beigebox-site-events.randyventures06.workers.dev/' + bucket + '/' + event, {
+        method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'strict-origin'
+      }).catch(() => {});
+    }
+    function watch(selector, event) {
+      const link = document.querySelector(selector);
+      link?.addEventListener('click', () => count(event));
+      link?.addEventListener('auxclick', e => { if (e.button === 1) count(event); });
+    }
+    watch('.hero .badge', 'hero');
+    watch('#beigebox-store-bar .store-bar-link', 'sticky');
+    if (document.prerendering) {
+      document.addEventListener('prerenderingchange', () => count('view'), { once: true });
+    } else count('view');
+  })();
+</script>
 </Layout>
 <style>
 .hero{background:#e8e2d2;border-block:1px solid var(--rule)}.spread{display:grid;grid-template-columns: .85fr 1.15fr;align-items:center;gap:clamp(2rem,5vw,5rem);padding-block:clamp(2.5rem,6vw,5rem)}.lead{font:clamp(1.4rem,2.5vw,2.3rem)/1.18 Georgia,serif;max-width:19ch;margin:1.25rem 0 1.8rem}.price{font-size:.9rem;color:var(--muted);margin:.55rem 0 0}.badge,.badge img{display:block;width:150px}.spread video,.gallery img{width:100%;height:auto;display:block;background:#594a3c}.spread video{aspect-ratio:2853/2007;object-fit:contain;box-shadow:0 12px 24px #392e221a}.strip{background:var(--green);color:white;padding:1rem 0;font-size:1rem;line-height:1.6}
