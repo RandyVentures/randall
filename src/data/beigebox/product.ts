@@ -10,4 +10,5 @@ export const machines = [
   { name: 'Candy', image: 'candy', alt: 'Blue and white all-in-one with rounded corners and a bright blue desktop', line: 'Draw a postcard on this bubbly all-in-one and find the finished picture in Files.' },
   { name: 'Tide 00', image: 'tide', alt: 'Open blue clamshell with translucent keys and a blue desktop', line: 'Settle in with a blue clamshell and see how long you can keep the ball in play in Breakwater.' },
   { name: 'Last Bell', image: 'last-bell', alt: 'Plum school laptop with cream keys, handwritten name tape and the Homework folder open', line: 'Write your name on the tape, open Homework and decide whether the book report can wait one more game.' },
+  { name: 'After School 98', image: 'after-school-98', alt: 'Blue desktop computer with a striped sunset on the screen, yellow keys and a matching trackpad', line: 'Drop your backpack, dial in to Club 98 and build your own homepage before dinner.' },
 ];

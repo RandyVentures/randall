@@ -75,4 +75,10 @@ import { machines, media, store, campaignProviderToken } from '../../data/beigeb
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem 1.7rem}.gallery p{margin:0;color:var(--muted)}.questions{background:#eeeadd}.faq{display:grid;grid-template-columns:1fr 1.45fr;gap:2rem}.faq details{border-top:1px solid #abae9b;padding:1rem 0}.faq details:last-child{border-bottom:1px solid #abae9b}summary{cursor:pointer;font-weight:600}.faq p{margin:.6rem 0}
 @media(max-width:780px){.spread{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.spread,.faq{grid-template-columns:1fr}.spread{gap:1.5rem;padding-block:2rem}.lead{max-width:25ch;margin:.8rem 0 1.15rem}.gallery{grid-template-columns:1fr}.faq{gap:0}}
+@media (width > 780px) {
+  .gallery > section:last-child:nth-child(3n + 1) { grid-column: 2; }
+}
+@media (620px < width <= 780px) {
+  .gallery > section:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc((100% - 1.7rem) / 2); justify-self: center; }
+}
 </style>
