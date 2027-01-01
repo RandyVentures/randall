@@ -24,7 +24,7 @@ import Header from '../../components/Header.astro';
           Beige Box is an iOS app with original pretend computers from earlier eras. You can
           write, draw, program in BASIC, play games and browse the real web on them. There is no
           account to create or login. This policy explains what stays
-          on your device, what happens when you browse the web, how we process the one-time unlock and how optional analytics work.
+          on your device, what happens when you browse the web, how we process the one-time unlock and how optional usage counts work.
         </p>
 
         <h2>What stays on your device</h2>
@@ -96,22 +96,22 @@ import Header from '../../components/Header.astro';
           RevenueCat sends purchase notifications to our Cloudflare service. For a paid unlock,
           we keep the UTC purchase day and a keyed fingerprint of the original transaction to
           count the sale once. We discard the notification after processing. This database does
-          not keep the raw transaction number, customer ID, campaign details or IP address.
+          not keep the raw transaction number, customer ID or IP address.
           Purchase processing and sales reporting continue regardless of the optional choice below.
         </p>
 
         <h2>Optional analytics</h2>
         <p>
-          Starting in version 1.4, optional analytics are off until you agree, including when you
-          update. In Beige Box, open Settings, then Privacy, to change Optional analytics. Declining has no effect on the computers,
-          purchases or restores.
+          Starting in version 1.4, anonymous usage counts are off by default for both new and
+          existing users. There is no prompt. In Beige Box, go to Settings and find
+          <strong>Anonymous counts</strong> under Privacy. Leaving it off has no effect on
+          the computers, purchases or restores.
         </p>
         <p>
-          With your permission, the app counts steps such as opening the app, finishing the
-          introduction, trying the preview, seeing the price and attempting a purchase or restore.
+          When enabled, eligible installations count steps such as opening the app, trying the preview, seeing the price and attempting a purchase or restore.
           These counts help us understand where the unlock experience could be improved.
           Versions from 1.1 through 1.3.2 sent milestones for eligible new installations without
-          this switch and did not use the ad measurement described below.
+          this switch.
         </p>
         <p>
           The app sends a milestone name and app version to our Cloudflare service. A random ID
@@ -119,20 +119,6 @@ import Header from '../../components/Header.astro';
           between milestones. Cloudflare briefly uses the IP address for rate limiting. We keep
           daily counts by version and milestone and deduplication records. These requests contain
           no names, purchase receipts, files or browsing history.
-        </p>
-
-        <h2>Measuring App Store campaigns</h2>
-        <p>
-          If you agree to optional analytics, the app asks iOS for an attribution token and
-          sends it to RevenueCat under the random customer ID. This can happen even if you never
-          saw an ad. RevenueCat asks Apple whether an Apple Ads campaign led to this installation.
-          When available, the answer may include the campaign, ad group, keyword, country and
-          whether the ad was viewed or tapped. Some installs cannot be attributed.
-        </p>
-        <p>
-          RevenueCat stores the result with the customer ID and purchases so we can measure
-          which campaigns lead to unlocks and plan our marketing. We do not use this information
-          to identify you or combine it with activity across other companies' apps or websites.
         </p>
 
         <h2>Exporting files</h2>
@@ -144,7 +130,7 @@ import Header from '../../components/Header.astro';
 
         <h2>What the app does not do</h2>
         <ul>
-          <li>No ads shown in the app, third-party ad networks or advertising identifier (IDFA).</li>
+          <li>No in-app ads, ad networks, ad attribution tokens or advertising identifier (IDFA).</li>
           <li>No app-owned account, login, or cloud sync.</li>
           <li>No tracking across other apps and websites, and no App Tracking Transparency prompt.</li>
           <li>We do not sell your data or share it with data brokers.</li>
@@ -165,11 +151,10 @@ import Header from '../../components/Header.astro';
         </p>
         <p>
           Turning optional analytics off clears unsent milestone counts and stops new ones.
-          A transmission already in progress may finish. RevenueCat may retry ad measurement
-          until you quit and reopen the app, or later with a purchase that was already pending.
-          Turning it off does not erase information already sent. We retain aggregate counts and duplicate-prevention records for as long as
+          A request already delivered cannot be recalled. We retain aggregate counts and
+          duplicate-prevention records for as long as
           needed for reporting and to avoid double counting. Removing the app does not delete
-          purchase records or attribution results held by Apple or RevenueCat. Their retention
+          purchase records held by Apple or RevenueCat. Their retention
           practices are described in
           <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a> and
           <a href="https://www.revenuecat.com/privacy">RevenueCat’s Privacy Policy</a>.
