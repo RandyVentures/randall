@@ -18,13 +18,13 @@ import Header from '../../components/Header.astro';
       <article class="policy tile">
         <p class="tile-kicker">Beige Box</p>
         <h1>Privacy Policy</h1>
-        <p class="date"><strong>Effective:</strong> November 28, 2026</p>
+        <p class="date"><strong>Effective:</strong> January 1, 2027</p>
 
         <p>
           Beige Box is an iOS app with original pretend computers from earlier eras. You can
           write, draw, program in BASIC, play games and browse the real web on them. There is no
           account to create or login. This policy explains what stays
-          on your device, what happens when you browse the web, and how we measure and process the one-time unlock.
+          on your device, what happens when you browse the web, how we process the one-time unlock and how optional analytics work.
         </p>
 
         <h2>What stays on your device</h2>
@@ -42,13 +42,13 @@ import Header from '../../components/Header.astro';
           randomly generated guest name for the bulletin board. Game records stay on your device.
         </p>
         <p>
-          The app does not upload your files or settings. If you use iCloud Backup or back up your
+          If you choose a photo in the system picker, the app processes it on your device. The app does not upload your photos, files or settings. If you use iCloud Backup or back up your
           device to a computer, Apple's backup may include them under your backup settings.
         </p>
 
         <h2>Browsing the web</h2>
         <p>
-          On the four desktop computers, Surf displays live, interactive websites directly from
+          On graphical desktops, Surf displays live, interactive websites directly from
           your device using Apple's WebKit. STUDIO 86 displays those pages in grayscale. HOMEROOM 82
           fetches pages directly from your device and shows them as text. Browsing does not pass
           through any server run by this app, and the app does not send your browsing history to the
@@ -80,43 +80,59 @@ import Header from '../../components/Header.astro';
 
         <h2>Purchases</h2>
         <p>
-          Beige Box is free to download. Using the computers requires a single one-time purchase.
-          Apple processes the purchase itself; this app never receives your payment card details.
-          Apple's signed purchase record on your device decides whether the unlock is active, so the
-          computers keep working offline.
+          The app is free to download. One purchase unlocks the full collection. Apple handles
+          payment. We never see your card details. The app uses RevenueCat to check and restore
+          access and uses signed purchase information on your device for offline access.
         </p>
         <p>
-          The app uses RevenueCat as its purchase layer. RevenueCat processes purchase history and an
-          anonymous identifier that it assigns to your installation, so the app can complete and
-          restore purchases and give the developer purchase analytics. The app turns off
-          RevenueCat's automatic device identifier collection and diagnostics. It does not send
-          RevenueCat a name, email address, custom user ID, advertising identifier, your files, or
-          your browsing. Apple and RevenueCat handle the information they receive under their own
-          policies:
-          <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener"
-            >Apple's Privacy Policy</a
-          >
-          and
-          <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener"
-            >RevenueCat's Privacy Policy</a
-          >.
+          RevenueCat assigns a random customer ID to the installation and processes purchase history
+          for access and purchase analytics. RevenueCat can record your country from the store
+          transaction or estimate it from your IP address, which it then discards. We use this
+          country information for analytics. The app does not request GPS access. Automatic device
+          identifier collection and diagnostics are disabled. The app does not give RevenueCat
+          your name, email address, files or browsing history.
+        </p>
+        <p>
+          RevenueCat sends purchase notifications to our Cloudflare service. For a paid unlock,
+          we keep the UTC purchase day and a keyed fingerprint of the original transaction to
+          count the sale once. We discard the notification after processing. This database does
+          not keep the raw transaction number, customer ID, campaign details or IP address.
+          Purchase processing and sales reporting continue regardless of the optional choice below.
         </p>
 
-        <h2>Measuring the one-time unlock</h2>
+        <h2>Optional analytics</h2>
         <p>
-          Starting with version 1.1, eligible new installations send the app version and a milestone
-          name when you first open the app, finish onboarding, see the paywall or price, or attempt a
-          purchase or restore. The app remembers which milestones it has already counted. Cloudflare
-          processes the network connection and uses the IP address briefly to limit traffic. Our
-          database keeps daily totals by version and milestone. These requests omit names,
-          identifiers, transaction details, files and browsing history.
+          Starting in version 1.4, optional analytics are off until you agree, including when you
+          update. In Beige Box, open Settings, then Privacy, to change Optional analytics. Declining has no effect on the computers,
+          purchases or restores.
         </p>
         <p>
-          RevenueCat also sends our Cloudflare service purchase notifications. For a paid lifetime
-          purchase, we keep its UTC purchase day and a keyed fingerprint of the original store
-          transaction so that a repeated notification counts only once. We discard the notification
-          after processing and do not save the raw transaction number, customer identifier or IP
-          address in this database. We use these counts to understand how the unlock experience works.
+          With your permission, the app counts steps such as opening the app, finishing the
+          introduction, trying the preview, seeing the price and attempting a purchase or restore.
+          These counts help us understand where the unlock experience could be improved.
+          Versions from 1.1 through 1.3.2 sent milestones for eligible new installations without
+          this switch and did not use the ad measurement described below.
+        </p>
+        <p>
+          The app sends a milestone name and app version to our Cloudflare service. A random ID
+          specific to each new milestone lets us ignore repeated deliveries. It is not shared
+          between milestones. Cloudflare briefly uses the IP address for rate limiting. We keep
+          daily counts by version and milestone and deduplication records. These requests contain
+          no names, purchase receipts, files or browsing history.
+        </p>
+
+        <h2>Measuring App Store campaigns</h2>
+        <p>
+          If you agree to optional analytics, the app asks iOS for an attribution token and
+          sends it to RevenueCat under the random customer ID. This can happen even if you never
+          saw an ad. RevenueCat asks Apple whether an Apple Ads campaign led to this installation.
+          When available, the answer may include the campaign, ad group, keyword, country and
+          whether the ad was viewed or tapped. Some installs cannot be attributed.
+        </p>
+        <p>
+          RevenueCat stores the result with the customer ID and purchases so we can measure
+          which campaigns lead to unlocks and plan our marketing. We do not use this information
+          to identify you or combine it with activity across other companies' apps or websites.
         </p>
 
         <h2>Exporting files</h2>
@@ -128,12 +144,12 @@ import Header from '../../components/Header.astro';
 
         <h2>What the app does not do</h2>
         <ul>
-          <li>No advertising, ad networks, or advertising identifier.</li>
+          <li>No ads shown in the app, third-party ad networks or advertising identifier (IDFA).</li>
           <li>No app-owned account, login, or cloud sync.</li>
           <li>No tracking across other apps and websites, and no App Tracking Transparency prompt.</li>
-          <li>App analytics are limited to the purchase and onboarding measurements described above.</li>
+          <li>We do not sell your data or share it with data brokers.</li>
           <li>
-            The built-in programs do not request your contacts, location, photos, camera, microphone,
+            The built-in programs do not request your contacts, precise location, entire photo library, camera, microphone,
             or notifications. Websites may offer their own file-selection controls. The app detects
             a connected hardware keyboard only to accept typing from it.
           </li>
@@ -148,18 +164,27 @@ import Header from '../../components/Header.astro';
           deleted files.
         </p>
         <p>
-          Purchase records held by Apple and RevenueCat are kept under their own retention practices
-          and are not deleted by removing the app. If you have a question about purchase information
-          associated with your installation, email the address below. Because the app assigns no
-          identity to you, some requests may need information from your Apple purchase receipt.
+          Turning optional analytics off clears unsent milestone counts and stops new ones.
+          A transmission already in progress may finish. RevenueCat may retry ad measurement
+          until you quit and reopen the app, or later with a purchase that was already pending.
+          Turning it off does not erase information already sent. We retain aggregate counts and duplicate-prevention records for as long as
+          needed for reporting and to avoid double counting. Removing the app does not delete
+          purchase records or attribution results held by Apple or RevenueCat. Their retention
+          practices are described in
+          <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a> and
+          <a href="https://www.revenuecat.com/privacy">RevenueCat’s Privacy Policy</a>.
+        </p>
+        <p>
+          To ask about your data or request deletion, use the email below. We may need receipt
+          information to locate a purchase. We cannot single out your contribution to aggregate
+          counts. Some records may need to be kept for legal or transaction obligations.
         </p>
 
         <h2>Children</h2>
         <p>
           Surf opens the real web, and the app does not filter website content. The app is not
           designed for children to browse unsupervised; parents can use the device's own parental
-          controls. The app does not knowingly collect personal information from anyone, including
-          children.
+          controls. We do not knowingly collect personal information from children.
         </p>
 
         <h2>Changes</h2>
