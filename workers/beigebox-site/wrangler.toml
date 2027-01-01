@@ -1,0 +1,19 @@
+name = "beigebox-site-events"
+main = "worker.mjs"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+send_metrics = false
+
+[observability]
+enabled = false
+
+[[d1_databases]]
+binding = "FUNNEL"
+database_name = "beigebox-funnel"
+database_id = "612041be-0ded-4857-a989-b08ae7a4356b"
+
+[[ratelimits]]
+name = "WRITE_LIMIT"
+namespace_id = "19126"
+simple = { limit = 300, period = 60 }
