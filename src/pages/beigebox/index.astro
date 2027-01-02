@@ -4,12 +4,25 @@ import BeigeBoxStoreBar from '../../components/BeigeBoxStoreBar.astro';
 import { lifetimePriceUS, machines, media, store, campaignProviderToken } from '../../data/beigebox/product';
 ---
 <Layout title="Beige Box: Tiny Retro Computer" description={`Seven original pocket computers for iPhone and iPad, from a glowing BASIC prompt to a school laptop. Download free and unlock the shelf for ${lifetimePriceUS} once.`}>
-  <section class="hero"><div class="wrap spread"><div>
-    <h1>Beige Box</h1><p class="lead">Seven tiny retro computers. Pay once, keep it forever.</p>
-    <a class="badge" href={`${store}?pt=${campaignProviderToken}&ct=site-hero&mt=8`}><img src={media+'app-store.svg'} alt="Download on the App Store" width="150" height="50" /></a>
+  <script slot="head" is:inline>
+    // Set the layout before first paint. Keep the existing campaign's exact UTM match.
+    (() => {
+      const params = new URLSearchParams(location.search);
+      if (params.get('utm_source') === 'meta' && params.get('utm_medium') === 'paid_social') {
+        document.documentElement.classList.add('bb-paid');
+      }
+    })();
+  </script>
+  <section class="hero"><div class="wrap spread"><div class="intro">
+    <h1><span class="regular">Beige Box</span><span class="paid">Remember your <em>first computer?</em></span></h1>
+    <p class="paid pitch">Play games and draw pixel art on seven retro computers for iPhone and iPad.</p>
+    <p class="lead regular">Seven tiny retro computers. Pay once, keep it forever.</p>
+    <a class="badge" href={`${store}?pt=${campaignProviderToken}&ct=site-hero&mt=8`}>
+      <span class="paid action">View on the App Store <span aria-hidden="true">↗</span></span>
+      <img class="regular" src={media+'app-store.svg'} alt="Download on the App Store" width="150" height="50" /></a>
     <p class="price">Free download · {lifetimePriceUS} lifetime unlock</p>
-  </div><video id="boots" muted playsinline loop controls preload="none" poster={media+'boot-poster.webp'} width="864" height="608" aria-label="Boot sequence from each of the six Beige Box computers"><source src={media+'boot-loop.mp4'} type="video/mp4" /></video></div></section>
-  <div class="strip"><div class="wrap"> {lifetimePriceUS} once, Family Sharing, no ads, no account, no tracking </div></div>
+  </div><video id="boots" muted playsinline loop controls preload="none" poster={media+'boot-poster.webp'} width="864" height="608" aria-label="Retro computers starting up in Beige Box"><source src={media+'boot-loop.mp4'} type="video/mp4" /></video></div></section>
+  <div class="strip"><div class="wrap regular"> {lifetimePriceUS} once, Family Sharing, no ads, no account, no tracking </div><div class="wrap paid">Family Sharing included · No ads · No account</div></div>
   <section class="wrap section" id="shelf"><h2>The computer shelf</h2><div class="gallery">
     {machines.map(m => <section><img src={media+m.image+'.webp'} alt={m.alt} width="840" height="591" loading="lazy" decoding="async" /><h3>{m.name}</h3><p>{m.line}</p></section>)}
   </div></section>
@@ -34,12 +47,23 @@ import { lifetimePriceUS, machines, media, store, campaignProviderToken } from '
     const params = new URLSearchParams(location.search);
     const hero = document.querySelector('.hero .badge');
     const sticky = document.querySelector('#beigebox-store-bar .store-bar-link');
-    if (params.get('utm_source') === 'meta' && params.get('utm_medium') === 'paid_social') {
+    if (document.documentElement.classList.contains('bb-paid')) {
       for (const [link, campaign] of [[hero, 'meta-hero'], [sticky, 'meta-sticky']]) {
         if (!link) continue;
         const url = new URL(link.href);
         url.searchParams.set('ct', campaign);
         link.href = url.href;
+      }
+
+      // Keep campaign parameters intact when tapping the wordmark.
+      document.querySelector('header .brand')?.setAttribute('href', '#main');
+      const bar = document.getElementById('beigebox-store-bar');
+      if (bar && !bar.hidden && hero && 'IntersectionObserver' in window) {
+        // Leave the component's hidden attribute in charge of dismissal.
+        const visibility = new IntersectionObserver(([entry]) => {
+          bar.classList.toggle('hero-visible', entry.isIntersecting);
+        });
+        visibility.observe(hero);
       }
     }
 
@@ -81,4 +105,55 @@ import { lifetimePriceUS, machines, media, store, campaignProviderToken } from '
 @media (620px < width <= 780px) {
   .gallery > section:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc((100% - 1.7rem) / 2); justify-self: center; }
 }
+</style>
+
+<style is:global>
+  .strip .paid, .bb-paid .strip .regular, .hero .paid, .bb-paid .hero .regular, .bb-paid .hero .badge img.regular, .bb-paid header nav, .bb-paid .store-bar.hero-visible { display: none }
+  .bb-paid .strip .paid { display: block; text-align: center; font-size: .94rem; text-wrap: balance }
+  .bb-paid header { min-height: 3.5rem }
+  .bb-paid .brand { font: bold 1.35rem Georgia, serif; letter-spacing: -.04em }
+  .bb-paid .hero .paid { display: block }
+  .bb-paid .hero h1 { font-size: clamp(2.8rem, 5.25vw, 4.8rem); line-height: 1; letter-spacing: -.05em }
+  .bb-paid .hero em { display: block; color: var(--green) }
+  .bb-paid .pitch { max-width: 38ch; font-size: 1.12rem; line-height: 1.45; margin: 1.3rem 0 1.6rem; text-wrap: pretty }
+  .bb-paid .hero video { border-radius: 6px }
+  .bb-paid .hero .badge {
+    width: min(100%, 22rem); background: var(--green); color: white; text-align: center;
+    font-weight: 650; font-size: 1.12rem; padding: 1rem .5rem; border-radius: .55rem;
+    text-decoration: none; box-shadow: 0 3px 0 #102e27;
+  }
+  .bb-paid .action span { margin-left: .4rem }
+  .bb-paid .hero .price { width: min(100%, 22rem); text-align: center; margin-top: .85rem; color: var(--ink) }
+  .bb-paid .store-bar { background: var(--paper); max-height: none }
+  .bb-paid .store-bar-close { width: 44px; height: 44px }
+  .bb-paid .store-bar-name { font-size: 1rem }
+  .bb-paid .store-bar-badge { width: 135px; height: 45px }
+  @media (prefers-reduced-motion: no-preference) {
+    .bb-paid .hero .badge { transition: background .15s, transform .15s }
+    .bb-paid .hero .badge:hover { background: #163c31; transform: translateY(-2px) }
+    .bb-paid .hero .badge:active { transform: translateY(2px) }
+    .bb-paid .store-bar:not(.hero-visible) { animation: bb-rise .2s ease-out }
+    @keyframes bb-rise { from { transform: translateY(100%) } }
+  }
+  @media (max-width: 800px) {
+    .bb-paid header { justify-content: center; min-height: 3.25rem }
+    .bb-paid .hero .spread {
+      grid-template-columns: 100%; justify-items: center; text-align: center;
+      gap: clamp(.7rem, 2svh, 1.15rem); padding-block: clamp(1rem, 3svh, 2rem);
+    }
+    .bb-paid .intro { display: contents }
+    .bb-paid .hero h1 { font-size: clamp(2rem, min(11vw, 6.3svh), 3.6rem) }
+    .bb-paid .hero video { grid-row: 2; width: min(100%, 46svh, 30rem) }
+    .bb-paid .pitch { font-size: 1rem; max-width: 37ch; margin: 0; line-height: 1.35; text-wrap: balance }
+    .bb-paid .hero .price { margin: 0; font-size: .86rem }
+  }
+  @media (max-width: 800px) and (max-height: 600px) {
+    .bb-paid header { min-height: 2.9rem }
+    .bb-paid .hero .spread { gap: .6rem; padding-block: .8rem }
+    .bb-paid .hero video { width: min(100%, 42svh) }
+    .bb-paid .pitch { font-size: .94rem }
+  }
+  @media (max-width: 360px) {
+    .bb-paid .store-bar-icon { display: none }
+  }
 </style>
